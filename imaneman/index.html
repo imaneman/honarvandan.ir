@@ -169,11 +169,6 @@
 
       <div id="loginLockMsg" style="display:none;margin-top:12px;padding:10px;border-radius:10px;background:rgba(190,30,45,0.2);border:1px solid #BE1E2D;color:#FDA4AF;font-size:0.8rem;"></div>
 
-      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:0.74rem;color:var(--muted);line-height:1.8;">
-        اطلاعات پیش‌فرض اولیه:<br/>
-        نام کاربری: <code dir="ltr" style="color:var(--gold);">honarvandan_admin</code> | رمز: <code dir="ltr" style="color:var(--gold);">Honar@1405#Pro</code><br/>
-        <span style="color:var(--soft);">(بلافاصله پس از ورود، از تب «🔐 امنیت و Google Authenticator» تغییر دهید)</span>
-      </div>
     </div>
   </div>
 
@@ -362,7 +357,7 @@
         <div class="card">
           <div class="card-title">
             <span>👤 تغییر نام کاربری (Username) و رمز عبور (Password) پنل</span>
-            <span class="badge" id="currentUserBadge">یوزر فعلی: honarvandan_admin</span>
+            <span class="badge" id="currentUserBadge">یوزر فعلی: ---</span>
           </div>
           <p style="font-size:0.83rem;color:var(--soft);margin-bottom:14px;">
             برای تغییر نام کاربری یا رمز عبور ورود به پنل مدیریت، ابتدا رمز عبور فعلی خود را وارد کنید. رمز جدید به‌صورت رمزنگاری‌شده (SHA-256) ذخیره می‌شود.
@@ -472,7 +467,7 @@
 
   <script>
     const DEFAULT_USER = "honarvandan_admin";
-    const DEFAULT_PASS = "Honar@1405#Pro";
+    const DEFAULT_PASS_HASH = "6af634c661703d6d65c26c86e958968dc90475979f846f01cc8cc223bcf1ccf4";
     let CMS = { brand: { show_seed_profiles: true }, menus: [], calls: [], articles: [], media: [], real_members: [] };
     let editingArtId = null;
     let pendingTotpSecret = "";
@@ -507,8 +502,7 @@
       const storedHash = localStorage.getItem("hnv_admin_pass_hash");
       const inputHash = await sha256Hex(plainPass);
       if (storedHash) return inputHash === storedHash;
-      const defaultHash = await sha256Hex(DEFAULT_PASS);
-      return inputHash === defaultHash;
+      return inputHash === DEFAULT_PASS_HASH;
     }
 
     /* ==================== PURE-JS QR CODE ENCODER (BYTE MODE, ECC-L, V1-V10) ==================== */
