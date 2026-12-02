@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اتاق فرمان و پنل مدیریت هنروندان | honarvandan.ir</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0E11;
+      --surface: #14161C;
+      --card: #1A1D26;
+      --input: #0B0C10;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.48);
+      --text: #F8FAFC;
+      --soft: #B4BCCB;
+      --muted: #7C8496;
+      --crimson: #8B1E3F;
+      --crimson-bright: #BE1E2D;
+      --gold: #D4AF37;
+      --amber: #E65C00;
+      --emerald: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Vazirmatn", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at 20% 20%, rgba(139,30,63,0.28), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(212,175,55,0.14), transparent 45%);
+    }
+    .login-card {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 24px; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); text-align: center;
+    }
+
+    /* Layout */
+    .app { display: none; min-height: 100vh; }
+    .app.unlocked { display: grid; grid-template-columns: 255px 1fr; }
+    .sidebar {
+      background: var(--surface); border-left: 1px solid var(--border); padding: 20px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .side-brand {
+      display: flex; align-items: center; gap: 10px; padding-bottom: 16px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 5px; }
+    .tab-btn {
+      width: 100%; text-align: right; background: transparent; border: 1px solid transparent;
+      color: var(--soft); padding: 10px 12px; border-radius: 11px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
+    }
+    .tab-btn:hover { background: rgba(139,30,63,0.22); color: #fff; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--crimson), var(--crimson-bright)); color: #fff; border-color: var(--gold); }
+
+    .main { padding: 22px 26px; overflow-y: auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px;
+      padding: 14px 20px; margin-bottom: 22px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 18px;
+    }
+    .card-title {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 1rem; font-weight: 800; color: var(--gold); margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stat-box strong { display: block; font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .stat-box span { font-size: 0.78rem; color: var(--soft); }
+
+    .input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input); color: var(--text); font-family: inherit; font-size: 0.86rem; outline: none;
+    }
+    .input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: var(--card); color: var(--text); font-family: inherit; font-size: 0.83rem;
+      font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--crimson), var(--crimson-bright)); border-color: var(--gold); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10B981); border-color: #34D399; color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, var(--amber), #D97706); border-color: #FDE047; color: #fff; }
+    .btn-danger { background: rgba(190,30,45,0.22); border-color: #BE1E2D; color: #FDA4AF; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .item-row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; background: rgba(212,175,55,0.16); color: var(--gold); }
+
+    /* Rich Text Editor */
+    .rt-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--card); border: 1px solid var(--border); border-bottom: none; border-radius: 10px 10px 0 0; }
+    .rt-editor {
+      min-height: 200px; padding: 14px; background: var(--input); border: 1px solid var(--border);
+      border-radius: 0 0 10px 10px; color: var(--text); font-size: 0.9rem; line-height: 1.85; outline: none;
+    }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; margin-top: 14px; }
+    .media-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .media-prev { height: 110px; border-radius: 8px; overflow: hidden; background: var(--input); display: grid; place-items: center; }
+    .media-prev img { width: 100%; height: 100%; object-fit: cover; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; z-index: 2000;
+      background: var(--surface); border: 1px solid var(--gold); color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.7); display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .app.unlocked { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- صفحه قفل امنیتی پنل مدیریت (نام کاربری + رمز عبور + Google Authenticator) -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card">
+      <img src="../favicon.svg" alt="هنروندان" width="60" height="60" style="border-radius:16px;border:1px solid var(--gold);margin-bottom:12px;" />
+      <h1 style="font-size:1.3rem;font-weight:900;color:var(--gold);margin-bottom:6px;">اتاق فرمان هنروندان</h1>
+      <p style="font-size:0.83rem;color:var(--soft);margin-bottom:18px;">ورود اختصاصی مدیر کل پلتفرم <strong>honarvandan.ir</strong></p>
+
+      <!-- مرحله ۱: نام کاربری و رمز عبور -->
+      <form id="loginForm">
+        <div style="text-align:right;margin-bottom:10px;">
+          <label style="display:block;font-size:0.78rem;color:var(--soft);margin-bottom:4px;">نام کاربری (Username):</label>
+          <input type="text" id="adminUserInput" class="input" dir="ltr" autocomplete="username" placeholder="Username" style="text-align:center;" required />
+        </div>
+        <div style="text-align:right;margin-bottom:14px;">
+          <label style="display:block;font-size:0.78rem;color:var(--soft);margin-bottom:4px;">رمز عبور (Password):</label>
+          <div style="position:relative;">
+            <input type="password" id="adminPassInput" class="input" dir="ltr" autocomplete="current-password" placeholder="Password" style="text-align:center;padding-left:38px;" required />
+            <button type="button" onclick="const i=document.getElementById('adminPassInput');i.type=i.type==='password'?'text':'password';" title="نمایش/مخفی کردن رمز" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--soft);cursor:pointer;font-size:0.95rem;">👁️</button>
+          </div>
+        </div>
+        <button type="submit" id="loginStep1Btn" class="btn btn-primary" style="width:100%;padding:11px;">🔐 ورود به اتاق فرمان</button>
+      </form>
+
+      <!-- مرحله ۲: کد تایید Google Authenticator (در صورت فعال بودن 2FA) -->
+      <form id="totpLoginForm" style="display:none;">
+        <div style="background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.45);border-radius:12px;padding:10px;margin-bottom:14px;font-size:0.81rem;color:#6EE7B7;">
+          🛡️ تایید هویت دومرحله‌ای (Google Authenticator) فعال است
+        </div>
+        <label style="display:block;font-size:0.8rem;color:var(--soft);margin-bottom:6px;">کد ۶ رقمی اپلیکیشن Google Authenticator (یا کد بازیابی ۸ رقمی) را وارد کنید:</label>
+        <input type="text" id="adminTotpInput" class="input" dir="ltr" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="000000" style="text-align:center;font-size:1.35rem;letter-spacing:5px;font-weight:900;margin-bottom:12px;" required />
+        <button type="submit" class="btn btn-emerald" style="width:100%;padding:11px;margin-bottom:8px;">✅ تایید کد و ورود</button>
+        <button type="button" class="btn btn-sm" style="width:100%;" onclick="cancelTotpStep()">← بازگشت به مرحله قبل</button>
+      </form>
+
+      <div id="loginLockMsg" style="display:none;margin-top:12px;padding:10px;border-radius:10px;background:rgba(190,30,45,0.2);border:1px solid #BE1E2D;color:#FDA4AF;font-size:0.8rem;"></div>
+
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:0.74rem;color:var(--muted);line-height:1.8;">
+        اطلاعات پیش‌فرض اولیه:<br/>
+        نام کاربری: <code dir="ltr" style="color:var(--gold);">honarvandan_admin</code> | رمز: <code dir="ltr" style="color:var(--gold);">Honar@1405#Pro</code><br/>
+        <span style="color:var(--soft);">(بلافاصله پس از ورود، از تب «🔐 امنیت و Google Authenticator» تغییر دهید)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- محیط اصلی پنل مدیریت -->
+  <div class="app" id="adminApp">
+    <aside class="sidebar">
+      <div>
+        <div class="side-brand">
+          <img src="../favicon.svg" width="38" height="38" style="border-radius:10px;border:1px solid var(--gold);" />
+          <div>
+            <strong style="display:block;color:var(--gold);font-size:0.98rem;">مدیریت هنروندان</strong>
+            <span style="font-size:0.72rem;color:var(--muted);">honarvandan.ir CMS v1.0</span>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <button class="tab-btn active" onclick="openTab('dashboard', this)">📊 داشبورد و سئو خودکار</button>
+          <button class="tab-btn" onclick="openTab('calls', this)">📢 تایید فراخوان‌های نمایش</button>
+          <button class="tab-btn" onclick="openTab('members', this)">🎭 مدیریت هنرمندان و پروفایل‌ها</button>
+          <button class="tab-btn" onclick="openTab('articles', this)">📝 ویرایشگر مقالات (شبیه ورد)</button>
+          <button class="tab-btn" onclick="openTab('menus', this)">🧭 منوها و زیرمنوهای کشویی</button>
+          <button class="tab-btn" onclick="openTab('media', this)">📁 آپلودر عکس و رسانه</button>
+          <button class="tab-btn" onclick="openTab('tickets', this)">📩 تیکت‌های پشتیبانی (HNV)</button>
+          <button class="tab-btn" onclick="openTab('security', this)">🔐 امنیت و Google Authenticator</button>
+          <button class="tab-btn" onclick="openTab('github', this)">🚀 انتشار آنی گیت‌هاب</button>
+        </nav>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--border);">
+        <a href="../index.html" target="_blank" class="btn btn-sm">🌐 مشاهده سایت اصلی</a>
+        <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">خروج امن</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <strong style="font-size:1.05rem;color:var(--gold);">کنترل کامل محتوا، پالایش و سئوی هنروندان</strong>
+          <div style="font-size:0.78rem;color:var(--soft);">تغییرات را با دکمه سبز به‌صورت آنی روی مخزن گیت‌هاب و دامنه honarvandan.ir منتشر کنید.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-emerald" onclick="publishToGithub()">🚀 ذخیره و انتشار آنی روی سایت</button>
+          <button class="btn btn-amber btn-sm" onclick="downloadSiteJson()">📥 دانلود JSON دستی</button>
+        </div>
+      </div>
+
+      <!-- 1. DASHBOARD & SEO -->
+      <section id="tab-dashboard" class="panel active">
+        <div class="grid-4">
+          <div class="stat-box"><strong id="stMembers">0</strong><span>هنرمندان واقعی ثبت‌نامی</span></div>
+          <div class="stat-box"><strong id="stPendingCalls">0</strong><span>فراخوان در انتظار تایید</span></div>
+          <div class="stat-box"><strong id="stArticles">0</strong><span>مقالات منتشرشده سئو</span></div>
+          <div class="stat-box"><strong id="stTickets">0</strong><span>تیکت‌های پشتیبانی (HNV)</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🎭 کنترل هوشمند ۱۰۰ پروفایل تیپ اولیه (Seed Profiles)</span>
+            <span class="badge" id="seedStatusBadge">فعال</span>
+          </div>
+          <p style="font-size:0.85rem;color:var(--soft);margin-bottom:14px;">
+            تا زمانی که تعداد هنرمندان واقعی سایت به حد نصاب برسد، ۱۰۰ پروفایل استاندارد تئاتری در ۶ دپارتمان نمایش داده می‌شوند (و اعضای واقعی همیشه بالای آن‌ها قرار می‌گیرند). هر زمان خواستید، با یک کلیک پروفایل‌های اولیه را خاموش کنید:
+          </p>
+          <button class="btn btn-primary" onclick="toggleSeedProfiles()">🔄 تغییر وضعیت نمایش ۱۰۰ پروفایل اولیه</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🔍 سئو و ارسال خودکار نقشه سایت (Auto Sitemap & Indexing)</span>
+            <span class="badge">خودکار و زنده</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--soft);margin-bottom:14px;">
+            با هر بار انتشار از دکمه سبز بالا، فایل <code>sitemap.xml</code> با تاریخ روز و لینک اختصاصی تمام مقالات منتشرشده بازسازی و به موتورهای جستجو اعلام می‌شود.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-emerald btn-sm" onclick="publishSitemapOnly()">🔄 انتشار فوری Sitemap.xml</button>
+            <button class="btn btn-sm" onclick="downloadSitemapXml()">📥 دانلود Sitemap.xml</button>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="btn btn-sm">🌐 ورود به Google Search Console</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🏛️ تنظیمات صفحه اول و کد نماد اعتماد (eNAMAD)</span></div>
+          <div style="display:grid;gap:10px;">
+            <label style="font-size:0.8rem;color:var(--soft);">متن معرفی صفحه اصلی (Hero Lead):</label>
+            <textarea id="setHeroLead" rows="2" onchange="CMS.brand.hero_lead=this.value;saveDraft();"></textarea>
+            <label style="font-size:0.8rem;color:var(--soft);">کد HTML نماد اعتماد الکترونیکی (eNAMAD) — پس از دریافت اینجا پیست کنید:</label>
+            <textarea id="setEnamad" rows="2" dir="ltr" placeholder="<a referrerpolicy='origin' ...>" onchange="CMS.brand.enamad_html=this.value;saveDraft();"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CASTING CALLS MODERATION -->
+      <section id="tab-calls" class="panel">
+        <div class="card">
+          <div class="card-title">
+            <span>📢 صف بررسی و تایید فراخوان‌های نمایشی (پالایش محتوا)</span>
+            <button class="btn btn-sm btn-primary" onclick="addOfficialCall()">➕ ثبت فراخوان رسمی جدید</button>
+          </div>
+          <div id="callsAdminList"></div>
+        </div>
+      </section>
+
+      <!-- 3. MEMBERS MANAGER -->
+      <section id="tab-members" class="panel">
+        <div class="card">
+          <div class="card-title">
+            <span>🌟 مدیریت پرونده هنرمندان واقعی و اعطای نشان برگزیده</span>
+            <button class="btn btn-sm btn-primary" onclick="addRealMemberManual()">➕ افزودن مستقیم هنرمند</button>
+          </div>
+          <div id="membersAdminList"></div>
+        </div>
+      </section>
+
+      <!-- 4. WORD-LIKE RICH TEXT ARTICLE EDITOR -->
+      <section id="tab-articles" class="panel">
+        <div class="card">
+          <div class="card-title">
+            <span>📝 ویرایشگر حرفه‌ای مقالات دانشنامه (متصل به سئو و دستیار هوش مصنوعی)</span>
+            <button class="btn btn-sm btn-primary" onclick="newArticleForm()">➕ مقاله جدید</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <input id="artTitle" class="input" placeholder="عنوان سئوشده مقاله..." />
+            <input id="artCat" class="input" placeholder="دسته‌بندی (مثلاً: راهنمای بازیگری / عوامل فنی)" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <input id="artImg" class="input" dir="ltr" placeholder="لینک تصویر شاخص (اختیاری یا از آپلودر)" />
+            <input id="artExcerpt" class="input" placeholder="خلاصه کوتاه (توضیح متا برای گوگل)..." />
+          </div>
+          <div class="rt-toolbar">
+            <button type="button" class="btn btn-sm" onclick="rtCmd('bold')"><b>B</b></button>
+            <button type="button" class="btn btn-sm" onclick="rtCmd('italic')"><i>I</i></button>
+            <button type="button" class="btn btn-sm" onclick="rtCmd('formatBlock','H4')">تیتر H4</button>
+            <button type="button" class="btn btn-sm" onclick="rtCmd('insertUnorderedList')">• لیست</button>
+            <button type="button" class="btn btn-sm" onclick="rtCmd('insertOrderedList')">۱. لیست شماره‌دار</button>
+            <button type="button" class="btn btn-sm" onclick="insertArtImg()">🖼️ درج عکس</button>
+          </div>
+          <div id="artEditor" class="rt-editor" contenteditable="true"></div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button type="button" class="btn btn-emerald" onclick="saveCurrentArticle()">💾 ذخیره مقاله در لیست سایت</button>
+            <span id="editingArtTag" style="font-size:0.8rem;color:var(--soft);align-self:center;"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📚 فهرست مقالات ثبت‌شده</span></div>
+          <div id="articlesAdminList"></div>
+        </div>
+      </section>
+
+      <!-- 5. MENUS & DROPDOWN SUB-MENUS -->
+      <section id="tab-menus" class="panel">
+        <div class="card">
+          <div class="card-title">
+            <span>🧭 مدیریت منوهای نوار بالا و زیرمنوهای کشویی</span>
+            <button class="btn btn-sm btn-primary" onclick="addMenu()">➕ افزودن منوی اصلی</button>
+          </div>
+          <div id="menusAdminList"></div>
+        </div>
+      </section>
+
+      <!-- 6. MEDIA UPLOADER -->
+      <section id="tab-media" class="panel">
+        <div class="card">
+          <div class="card-title"><span>📁 آپلودر عکس و فایل (ارسال مستقیم به پوشه uploads گیت‌هاب)</span></div>
+          <input type="file" id="mediaInput" accept="image/*" multiple class="input" onchange="handleMediaUpload(this.files)" />
+          <div class="media-grid" id="mediaAdminGrid"></div>
+        </div>
+      </section>
+
+      <!-- 7. TICKETS & SUPPORT WEBHOOK -->
+      <section id="tab-tickets" class="panel">
+        <div class="card">
+          <div class="card-title"><span>🔗 اتصال زنده صندوق پشتیبانی به گوگل شیت (اختیاری)</span></div>
+          <p style="font-size:0.82rem;color:var(--soft);margin-bottom:10px;">
+            اگر می‌خواهید تمام تیکت‌های ثبت‌شده توسط کاربران روی GitHub Pages به‌صورت زنده وارد شیت گوگل شما شوند، آدرس Web App گوگل اسکریپت را اینجا قرار دهید:
+          </p>
+          <input id="setWebhook" class="input" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" onchange="CMS.brand.support_webhook_url=this.value.trim();saveDraft();" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>📩 صندوق تیکت‌های کاربران (کد رهگیری HNV)</span></div>
+          <div id="ticketsAdminList"></div>
+        </div>
+      </section>
+
+      <!-- 8. SECURITY, USERNAME/PASSWORD & GOOGLE AUTHENTICATOR (2FA) -->
+      <section id="tab-security" class="panel">
+        <div class="card">
+          <div class="card-title">
+            <span>👤 تغییر نام کاربری (Username) و رمز عبور (Password) پنل</span>
+            <span class="badge" id="currentUserBadge">یوزر فعلی: honarvandan_admin</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--soft);margin-bottom:14px;">
+            برای تغییر نام کاربری یا رمز عبور ورود به پنل مدیریت، ابتدا رمز عبور فعلی خود را وارد کنید. رمز جدید به‌صورت رمزنگاری‌شده (SHA-256) ذخیره می‌شود.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--soft);margin-bottom:4px;">رمز عبور فعلی (الزامی):</label>
+              <input id="secCurrPass" type="password" class="input" dir="ltr" placeholder="Current Password" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--soft);margin-bottom:4px;">نام کاربری جدید (Username):</label>
+              <input id="secNewUser" type="text" class="input" dir="ltr" placeholder="New Username" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--soft);margin-bottom:4px;">رمز عبور جدید (حداقل ۸ کاراکتر):</label>
+              <input id="secNewPass" type="password" class="input" dir="ltr" placeholder="New Strong Password" />
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--soft);margin-bottom:4px;">تکرار رمز عبور جدید:</label>
+              <input id="secConfPass" type="password" class="input" dir="ltr" placeholder="Confirm New Password" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="updateAdminCredentials()">💾 ذخیره نام کاربری و رمز عبور جدید</button>
+        </div>
+
+        <div class="card" style="border-color:rgba(16,185,129,0.42);">
+          <div class="card-title">
+            <span>🛡️ ورود دومرحله‌ای با Google Authenticator (2FA)</span>
+            <span class="badge" id="twoFaStatusBadge">غیرفعال</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--soft);margin-bottom:14px;">
+            با فعال‌سازی <strong>Google Authenticator</strong>، علاوه بر نام کاربری و رمز عبور، هنگام ورود به پنل مدیریت کد ۶ رقمی لحظه‌ای گوشی شما نیز بررسی می‌شود. تولید کلید و QR کد ۱۰۰٪ به‌صورت آفلاین در مرورگر شما انجام می‌شود.
+          </p>
+
+          <!-- حالت فعال بودن 2FA -->
+          <div id="twoFaActiveBox" style="display:none;">
+            <div style="background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.45);border-radius:14px;padding:14px;margin-bottom:14px;color:#6EE7B7;font-size:0.85rem;">
+              ✅ <strong>ورود دومرحله‌ای (Google Authenticator) هم‌اکنون فعال است.</strong><br/>
+              <span style="font-size:0.79rem;color:var(--soft);">در هر ورود جدید، کد ۶ رقمی اپلیکیشن موبایل شما درخواست خواهد شد.</span>
+            </div>
+
+            <div id="backupCodesBox" style="background:var(--card);border:1px dashed var(--gold);border-radius:12px;padding:14px;margin-bottom:14px;">
+              <strong style="display:block;font-size:0.84rem;color:var(--gold);margin-bottom:6px;">🆘 کدهای بازیابی اضطراری یک‌بارمصرف (در جای امن یادداشت کنید):</strong>
+              <p style="font-size:0.77rem;color:var(--soft);margin-bottom:8px;">اگر روزی به گوشی خود دسترسی نداشتید، می‌توانید با یکی از این کدهای ۸ رقمی وارد پنل شوید:</p>
+              <div id="backupCodesGrid" dir="ltr" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:monospace;font-size:0.88rem;text-align:center;"></div>
+              <button type="button" class="btn btn-sm" style="margin-top:10px;" onclick="copyBackupCodes()">📋 کپی تمام کدهای بازیابی</button>
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input id="disable2faPass" type="password" class="input" dir="ltr" style="max-width:260px;" placeholder="رمز عبور فعلی جهت غیرفعال‌سازی..." />
+              <button type="button" class="btn btn-danger" onclick="disableTwoFactor()">🔓 غیرفعال‌سازی Google Authenticator</button>
+            </div>
+          </div>
+
+          <!-- حالت راه‌اندازی 2FA -->
+          <div id="twoFaSetupBox">
+            <button type="button" class="btn btn-emerald" onclick="generateNewTotpSetup()">🔑 ساخت QR کد و کلید اتصال جدید</button>
+
+            <div id="totpQrArea" style="display:none;margin-top:16px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border-strong);">
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;">
+                <div style="background:#FFFFFF;padding:10px;border-radius:14px;display:inline-block;">
+                  <canvas id="totpQrCanvas"></canvas>
+                </div>
+                <div>
+                  <strong style="display:block;font-size:0.9rem;color:var(--gold);margin-bottom:6px;">گام ۱: اسکن QR کد با گوشی</strong>
+                  <p style="font-size:0.81rem;color:var(--soft);margin-bottom:10px;">
+                    اپلیکیشن <strong>Google Authenticator</strong> را در گوشی باز کنید، دکمه <strong>+</strong> و سپس <strong>Scan a QR code</strong> را بزنید (یا کلید دستی زیر را وارد کنید):
+                  </p>
+                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+                    <code id="totpManualKey" dir="ltr" style="background:var(--input);border:1px solid var(--border);padding:7px 12px;border-radius:9px;color:var(--gold);font-size:0.84rem;letter-spacing:1.5px;"></code>
+                    <button type="button" class="btn btn-sm" onclick="copyTotpSecret()">📋 کپی کلید دستی</button>
+                  </div>
+
+                  <strong style="display:block;font-size:0.9rem;color:var(--gold);margin-bottom:6px;">گام ۲: تایید کد ۶ رقمی برای فعال‌سازی</strong>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <input id="totpVerifyInput" type="text" class="input" dir="ltr" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی گوشی..." style="max-width:190px;text-align:center;font-size:1.1rem;letter-spacing:3px;font-weight:800;" />
+                    <button type="button" class="btn btn-emerald" onclick="confirmAndEnableTotp()">✅ تایید و فعال‌سازی 2FA</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. GITHUB DIRECT PUBLISH -->
+      <section id="tab-github" class="panel">
+        <div class="card">
+          <div class="card-title"><span>🚀 اتصال انتشار آنی روی گیت‌هاب (GitHub API)</span></div>
+          <p style="font-size:0.83rem;color:var(--soft);margin-bottom:12px;">
+            با وارد کردن یک‌بار اطلاعات مخزن و توکن گیت‌هاب (با دسترسی <code>Contents: Read and write</code>)، دکمه سبز بالا تغییرات سایت و <code>sitemap.xml</code> را مستقیم روی <strong>honarvandan.ir</strong> منتشر می‌کند.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <input id="ghOwner" class="input" dir="ltr" placeholder="نام کاربری گیت‌هاب (Username)" />
+            <input id="ghRepo" class="input" dir="ltr" placeholder="نام مخزن (مثلاً: honarvandan-site)" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <input id="ghToken" type="password" class="input" dir="ltr" placeholder="GitHub Personal Access Token (github_pat_...)" />
+          </div>
+          <button class="btn btn-emerald" onclick="saveGhConfig()">💾 ذخیره اتصال گیت‌هاب در مرورگر</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_USER = "honarvandan_admin";
+    const DEFAULT_PASS = "Honar@1405#Pro";
+    let CMS = { brand: { show_seed_profiles: true }, menus: [], calls: [], articles: [], media: [], real_members: [] };
+    let editingArtId = null;
+    let pendingTotpSecret = "";
+    let pendingLoginUser = "";
+    let failedLoginCount = 0;
+    let lockUntilTs = 0;
+
+    function showToast(msg, isErr) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.borderColor = isErr ? "#BE1E2D" : "#D4AF37";
+      t.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.remove("show"), 3800);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* ==================== SHA-256 PASSWORD HASHING ==================== */
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getStoredUser() {
+      return localStorage.getItem("hnv_admin_user") || DEFAULT_USER;
+    }
+
+    async function verifyAdminPassword(plainPass) {
+      const storedHash = localStorage.getItem("hnv_admin_pass_hash");
+      const inputHash = await sha256Hex(plainPass);
+      if (storedHash) return inputHash === storedHash;
+      const defaultHash = await sha256Hex(DEFAULT_PASS);
+      return inputHash === defaultHash;
+    }
+
+    /* ==================== PURE-JS QR CODE ENCODER (BYTE MODE, ECC-L, V1-V10) ==================== */
+    const QRGen = (() => {
+      const CAP_L = [0, 17, 32, 53, 78, 106, 134, 154, 192, 230, 271];
+      const ECC_L = [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18];
+      const BLOCKS_L = [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4];
+      const ALIGN = [[], [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50]];
+
+      const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x; GF_LOG[x] = i;
+        x <<= 1; if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+      function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]]; }
+      function rsGenPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) {
+            next[j] ^= p[j];
+            next[j + 1] ^= gfMul(p[j], GF_EXP[i]);
+          }
+          p = next;
+        }
+        return p;
+      }
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const res = new Uint8Array(data.length + ecLen);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      function encode(text) {
+        const bytes = new TextEncoder().encode(text);
+        let ver = 1;
+        while (ver <= 10 && bytes.length > CAP_L[ver]) ver++;
+        if (ver > 10) throw new Error("URI too long");
+
+        const size = 17 + ver * 4;
+        const mod = Array.from({ length: size }, () => new Int8Array(size));
+        const resv = Array.from({ length: size }, () => new Uint8Array(size));
+
+        function setFunc(r, c, dark) {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            mod[r][c] = dark ? 1 : -1;
+            resv[r][c] = 1;
+          }
+        }
+        function placeFinder(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setFunc(r + dr, c + dc, dark);
+            }
+          }
+        }
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        const ap = ALIGN[ver];
+        for (const r of ap) {
+          for (const c of ap) {
+            if (resv[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!resv[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!resv[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        for (let i = 0; i < 9; i++) { if (i !== 6) { resv[8][i] = 1; resv[i][8] = 1; } }
+        for (let i = 0; i < 8; i++) { resv[8][size - 1 - i] = 1; resv[size - 1 - i][8] = 1; }
+        setFunc(size - 8, 8, true);
+        if (ver >= 7) {
+          for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) {
+            resv[i][size - 11 + j] = 1;
+            resv[size - 11 + j][i] = 1;
+          }
+        }
+
+        const TOTAL_CW = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+        const blocks = BLOCKS_L[ver];
+        const ecPerBlock = ECC_L[ver];
+        const dataCwCount = TOTAL_CW[ver] - blocks * ecPerBlock;
+
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = dataCwCount * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const padBytes = [0xec, 0x11];
+        let pIdx = 0;
+        while (bits.length < maxBits) pushBits(padBytes[pIdx++ % 2], 8);
+
+        const rawData = new Uint8Array(dataCwCount);
+        for (let i = 0; i < dataCwCount; i++) {
+          let v = 0;
+          for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+          rawData[i] = v;
+        }
+
+        const shortBlocks = blocks - (dataCwCount % blocks);
+        const shortLen = Math.floor(dataCwCount / blocks);
+        const dBlocks = [], eBlocks = [];
+        let offset = 0;
+        for (let b = 0; b < blocks; b++) {
+          const len = shortLen + (b >= shortBlocks ? 1 : 0);
+          const slice = rawData.slice(offset, offset + len);
+          offset += len;
+          dBlocks.push(slice);
+          eBlocks.push(rsEncode(slice, ecPerBlock));
+        }
+
+        const interleaved = [];
+        const maxDataLen = shortLen + (shortBlocks < blocks ? 1 : 0);
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < blocks; b++) if (i < dBlocks[b].length) interleaved.push(dBlocks[b][i]);
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < blocks; b++) interleaved.push(eBlocks[b][i]);
+        }
+
+        let bitIdx = 0, upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? (size - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = right - dx;
+              if (!resv[r][c]) {
+                const bit = bitIdx < interleaved.length * 8 ? ((interleaved[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) : 0;
+                bitIdx++;
+                const masked = bit ^ (((r + c) % 2 === 0) ? 1 : 0);
+                mod[r][c] = masked ? 1 : -1;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const fmt = 0x77c4;
+        const fmtCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+        const fmtCoords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+        for (let i = 0; i < 15; i++) {
+          const dark = ((fmt >> (14 - i)) & 1) === 1;
+          const [r1, c1] = fmtCoords1[i];
+          const [r2, c2] = fmtCoords2[i];
+          mod[r1][c1] = dark ? 1 : -1;
+          mod[r2][c2] = dark ? 1 : -1;
+        }
+
+        const VER_BITS = [0,0,0,0,0,0,0, 0x07c94, 0x085bc, 0x09a99, 0x0a4d3];
+        if (ver >= 7) {
+          const vb = VER_BITS[ver];
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vb >> i) & 1) === 1;
+            const r = Math.floor(i / 3), c = size - 11 + (i % 3);
+            mod[r][c] = dark ? 1 : -1;
+            mod[c][r] = dark ? 1 : -1;
+          }
+        }
+        return mod;
+      }
+
+      function renderToCanvas(canvas, text, scale = 4) {
+        const matrix = encode(text);
+        const n = matrix.length;
+        const quiet = 3;
+        const total = (n + quiet * 2) * scale;
+        canvas.width = total;
+        canvas.height = total;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, total, total);
+        ctx.fillStyle = "#0D0E11";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (matrix[r][c] === 1) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          }
+        }
+      }
+      return { renderToCanvas };
+    })();
+
+    /* ==================== GOOGLE AUTHENTICATOR (RFC 6238 TOTP) ==================== */
+    const B32_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+    function generateBase32Secret(byteLen = 20) {
+      const rnd = new Uint8Array(byteLen);
+      crypto.getRandomValues(rnd);
+      let bits = 0, value = 0, out = "";
+      for (const byte of rnd) {
+        value = (value << 8) | byte;
+        bits += 8;
+        while (bits >= 5) {
+          out += B32_CHARS[(value >>> (bits - 5)) & 31];
+          bits -= 5;
+        }
+      }
+      if (bits > 0) out += B32_CHARS[(value << (5 - bits)) & 31];
+      return out;
+    }
+
+    function base32ToBytes(b32) {
+      const clean = String(b32 || "").toUpperCase().replace(/[^A-Z2-7]/g, "");
+      let bits = 0, value = 0;
+      const bytes = [];
+      for (const ch of clean) {
+        const idx = B32_CHARS.indexOf(ch);
+        if (idx < 0) continue;
+        value = (value << 5) | idx;
+        bits += 5;
+        if (bits >= 8) {
+          bytes.push((value >>> (bits - 8)) & 255);
+          bits -= 8;
+        }
+      }
+      return new Uint8Array(bytes);
+    }
+
+    async function computeTotpCode(secretB32, stepOffset = 0) {
+      const keyBytes = base32ToBytes(secretB32);
+      const counter = Math.floor(Date.now() / 1000 / 30) + stepOffset;
+      const msg = new ArrayBuffer(8);
+      const view = new DataView(msg);
+      view.setUint32(0, Math.floor(counter / 0x100000000));
+      view.setUint32(4, counter >>> 0);
+
+      const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+      const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
+      const offset = sig[sig.length - 1] & 0x0f;
+      const bin = ((sig[offset] & 0x7f) << 24) |
+                  ((sig[offset + 1] & 0xff) << 16) |
+                  ((sig[offset + 2] & 0xff) << 8) |
+                  (sig[offset + 3] & 0xff);
+      return String(bin % 1000000).padStart(6, "0");
+    }
+
+    async function verifyTotpInput(secretB32, userCode) {
+      const clean = String(userCode || "").replace(/\s+/g, "");
+      if (!/^\d{6}$/.test(clean)) return false;
+      for (const offset of [-1, 0, 1]) {
+        const expected = await computeTotpCode(secretB32, offset);
+        if (expected === clean) return true;
+      }
+      return false;
+    }
+
+    function isTwoFaEnabled() {
+      return localStorage.getItem("hnv_2fa_enabled") === "1" && Boolean(localStorage.getItem("hnv_2fa_secret"));
+    }
+
+    /* ==================== LOGIN GATE HANDLERS ==================== */
+    function checkBruteForceLock() {
+      if (Date.now() < lockUntilTs) {
+        const sec = Math.ceil((lockUntilTs - Date.now()) / 1000);
+        const box = document.getElementById("loginLockMsg");
+        box.style.display = "block";
+        box.textContent = `⛔ به دلیل تلاش‌های ناموفق متوالی، ورود به مدت ${sec} ثانیه مسدود است.`;
+        return true;
+      }
+      document.getElementById("loginLockMsg").style.display = "none";
+      return false;
+    }
+
+    function recordFailedAttempt() {
+      failedLoginCount++;
+      if (failedLoginCount >= 5) {
+        lockUntilTs = Date.now() + 60000;
+        failedLoginCount = 0;
+        checkBruteForceLock();
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (checkBruteForceLock()) return;
+
+      const u = document.getElementById("adminUserInput").value.trim();
+      const p = document.getElementById("adminPassInput").value;
+      const passOk = await verifyAdminPassword(p);
+
+      if (u === getStoredUser() && passOk) {
+        failedLoginCount = 0;
+        if (isTwoFaEnabled()) {
+          pendingLoginUser = u;
+          document.getElementById("loginForm").style.display = "none";
+          document.getElementById("totpLoginForm").style.display = "block";
+          document.getElementById("adminTotpInput").value = "";
+          document.getElementById("adminTotpInput").focus();
+        } else {
+          sessionStorage.setItem("hnv_admin_auth", "1");
+          unlockAdmin();
+        }
+      } else {
+        recordFailedAttempt();
+        showToast("❌ نام کاربری یا رمز عبور نادرست است.", true);
+      }
+    });
+
+    function cancelTotpStep() {
+      pendingLoginUser = "";
+      document.getElementById("totpLoginForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+    }
+
+    async function handleTotpLoginVerify() {
+      if (checkBruteForceLock()) return;
+      const code = document.getElementById("adminTotpInput").value.trim().toUpperCase();
+      const secret = localStorage.getItem("hnv_2fa_secret") || "";
+
+      // Check 6-digit TOTP code OR 8-char one-time backup recovery code
+      let valid = await verifyTotpInput(secret, code);
+      if (!valid && code.length === 8) {
+        const backups = JSON.parse(localStorage.getItem("hnv_2fa_backups") || "[]");
+        const bIdx = backups.indexOf(code);
+        if (bIdx >= 0) {
+          backups.splice(bIdx, 1);
+          localStorage.setItem("hnv_2fa_backups", JSON.stringify(backups));
+          valid = true;
+          showToast("✅ ورود با کد بازیابی اضطراری انجام شد (این کد مصرف شد).");
+        }
+      }
+
+      if (valid) {
+        failedLoginCount = 0;
+        sessionStorage.setItem("hnv_admin_auth", "1");
+        unlockAdmin();
+      } else {
+        recordFailedAttempt();
+        showToast("❌ کد Google Authenticator نامعتبر یا منقضی شده است.", true);
+      }
+    }
+
+    document.getElementById("totpLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleTotpLoginVerify();
+    });
+    document.getElementById("adminTotpInput").addEventListener("input", (e) => {
+      if (/^\d{6}$/.test(e.target.value.trim())) handleTotpLoginVerify();
+    });
+
+    function unlockAdmin() {
+      document.getElementById("loginWrap").style.display = "none";
+      document.getElementById("adminApp").classList.add("unlocked");
+      initAdminData();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem("hnv_admin_auth");
+      location.reload();
+    }
+
+    /* ==================== SECURITY SETTINGS & 2FA MANAGEMENT ==================== */
+    function renderSecurityTab() {
+      const currU = getStoredUser();
+      document.getElementById("currentUserBadge").textContent = "یوزر فعلی: " + currU;
+      document.getElementById("secNewUser").value = currU;
+
+      const enabled = isTwoFaEnabled();
+      const badge = document.getElementById("twoFaStatusBadge");
+      badge.textContent = enabled ? "فعال و محافظت‌شده ✔" : "غیرفعال";
+      badge.style.color = enabled ? "#34D399" : "#FDE047";
+
+      document.getElementById("twoFaActiveBox").style.display = enabled ? "block" : "none";
+      document.getElementById("twoFaSetupBox").style.display = enabled ? "none" : "block";
+
+      if (enabled) {
+        const backups = JSON.parse(localStorage.getItem("hnv_2fa_backups") || "[]");
+        document.getElementById("backupCodesGrid").innerHTML = backups.map(c =>
+          `<div style="background:var(--input);border:1px solid var(--border);padding:6px;border-radius:8px;color:var(--gold);">${esc(c)}</div>`
+        ).join("");
+      }
+    }
+
+    async function updateAdminCredentials() {
+      const currPass = document.getElementById("secCurrPass").value;
+      const newUser = document.getElementById("secNewUser").value.trim();
+      const newPass = document.getElementById("secNewPass").value;
+      const confPass = document.getElementById("secConfPass").value;
+
+      if (!currPass) return showToast("لطفاً رمز عبور فعلی را وارد کنید.", true);
+      const currOk = await verifyAdminPassword(currPass);
+      if (!currOk) return showToast("❌ رمز عبور فعلی نادرست است.", true);
+
+      if (newUser.length < 4) return showToast("نام کاربری باید حداقل ۴ کاراکتر باشد.", true);
+      if (newPass) {
+        if (newPass.length < 8) return showToast("رمز عبور جدید باید حداقل ۸ کاراکتر باشد.", true);
+        if (newPass !== confPass) return showToast("❌ رمز عبور جدید و تکرار آن یکسان نیستند.", true);
+        const newHash = await sha256Hex(newPass);
+        localStorage.setItem("hnv_admin_pass_hash", newHash);
+      }
+
+      localStorage.setItem("hnv_admin_user", newUser);
+      document.getElementById("secCurrPass").value = "";
+      document.getElementById("secNewPass").value = "";
+      document.getElementById("secConfPass").value = "";
+      renderSecurityTab();
+      showToast("✅ نام کاربری و رمز عبور جدید با موفقیت ذخیره شدند.");
+    }
+
+    function generateNewTotpSetup() {
+      pendingTotpSecret = generateBase32Secret(20);
+      const user = getStoredUser();
+      const uri = `otpauth://totp/Honarvandan:${encodeURIComponent(user)}?secret=${pendingTotpSecret}&issuer=Honarvandan&algorithm=SHA1&digits=6&period=30`;
+
+      document.getElementById("totpManualKey").textContent = pendingTotpSecret;
+      document.getElementById("totpQrArea").style.display = "block";
+      document.getElementById("totpVerifyInput").value = "";
+      QRGen.renderToCanvas(document.getElementById("totpQrCanvas"), uri, 4);
+      showToast("🔑 QR کد ساخته شد؛ با Google Authenticator اسکن و کد ۶ رقمی را تایید کنید.");
+    }
+
+    function copyTotpSecret() {
+      if (!pendingTotpSecret) return;
+      navigator.clipboard.writeText(pendingTotpSecret);
+      showToast("📋 کلید دستی کپی شد.");
+    }
+
+    function generateBackupCodes() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const codes = [];
+      for (let i = 0; i < 6; i++) {
+        const rnd = new Uint8Array(8);
+        crypto.getRandomValues(rnd);
+        codes.push(Array.from(rnd).map(b => chars[b % chars.length]).join(""));
+      }
+      return codes;
+    }
+
+    async function confirmAndEnableTotp() {
+      if (!pendingTotpSecret) return showToast("ابتدا دکمه ساخت QR کد را بزنید.", true);
+      const code = document.getElementById("totpVerifyInput").value.trim();
+      const ok = await verifyTotpInput(pendingTotpSecret, code);
+      if (!ok) return showToast("❌ کد ۶ رقمی واردشده مطابقت ندارد؛ ساعت گوشی را بررسی کرده و دوباره تلاش کنید.", true);
+
+      const backups = generateBackupCodes();
+      localStorage.setItem("hnv_2fa_secret", pendingTotpSecret);
+      localStorage.setItem("hnv_2fa_enabled", "1");
+      localStorage.setItem("hnv_2fa_backups", JSON.stringify(backups));
+      pendingTotpSecret = "";
+      document.getElementById("totpQrArea").style.display = "none";
+      renderSecurityTab();
+      showToast("🛡️ ورود دومرحله‌ای Google Authenticator با موفقیت فعال شد!");
+    }
+
+    function copyBackupCodes() {
+      const backups = JSON.parse(localStorage.getItem("hnv_2fa_backups") || "[]");
+      navigator.clipboard.writeText("Honarvandan 2FA Backup Codes:\n" + backups.join("\n"));
+      showToast("📋 کدهای بازیابی کپی شدند؛ در جای امن ذخیره کنید.");
+    }
+
+    async function disableTwoFactor() {
+      const p = document.getElementById("disable2faPass").value;
+      if (!p) return showToast("برای غیرفعال‌سازی، رمز عبور فعلی را وارد کنید.", true);
+      const ok = await verifyAdminPassword(p);
+      if (!ok) return showToast("❌ رمز عبور فعلی نادرست است.", true);
+
+      localStorage.removeItem("hnv_2fa_enabled");
+      localStorage.removeItem("hnv_2fa_secret");
+      localStorage.removeItem("hnv_2fa_backups");
+      document.getElementById("disable2faPass").value = "";
+      renderSecurityTab();
+      showToast("🔓 ورود دومرحله‌ای غیرفعال شد.");
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (tabId === "security") renderSecurityTab();
+    }
+
+    /* ==================== LOAD & SAVE CMS ==================== */
+    async function initAdminData() {
+      const draft = localStorage.getItem("hnv_cms_draft");
+      if (draft) {
+        try { CMS = JSON.parse(draft); } catch (_) {}
+      } else {
+        try {
+          const r = await fetch("../data/site-content.json?v=" + Date.now());
+          if (r.ok) CMS = await r.json();
+        } catch (_) {}
+      }
+      if (!CMS.brand) CMS.brand = { show_seed_profiles: true };
+      if (!Array.isArray(CMS.menus)) CMS.menus = [];
+      if (!Array.isArray(CMS.calls)) CMS.calls = [];
+      if (!Array.isArray(CMS.articles)) CMS.articles = [];
+      if (!Array.isArray(CMS.media)) CMS.media = [];
+      if (!Array.isArray(CMS.real_members)) CMS.real_members = [];
+
+      const gh = getGhConfig();
+      if (gh) {
+        document.getElementById("ghOwner").value = gh.owner || "";
+        document.getElementById("ghRepo").value = gh.repo || "";
+        document.getElementById("ghToken").value = gh.token || "";
+      }
+
+      document.getElementById("setHeroLead").value = CMS.brand.hero_lead || "";
+      document.getElementById("setEnamad").value = CMS.brand.enamad_html || "";
+      document.getElementById("setWebhook").value = CMS.brand.support_webhook_url || "";
+
+      renderAllAdmin();
+    }
+
+    function saveDraft() {
+      localStorage.setItem("hnv_cms_draft", JSON.stringify(CMS));
+      updateStats();
+      renderSecurityTab();
+    }
+
+    function renderAllAdmin() {
+      updateStats();
+      renderCallsAdmin();
+      renderMembersAdmin();
+      renderArticlesAdmin();
+      renderMenusAdmin();
+      renderMediaAdmin();
+      renderTicketsAdmin();
+    }
+
+    function updateStats() {
+      const localMembers = JSON.parse(localStorage.getItem("hnv_real_members") || "[]");
+      const localCalls = JSON.parse(localStorage.getItem("hnv_calls") || "[]");
+      const pendingCalls = localCalls.filter(c => c.status === "pending").length + CMS.calls.filter(c => c.status === "pending").length;
+      const tickets = JSON.parse(localStorage.getItem("hnv_tickets") || "[]");
+
+      document.getElementById("stMembers").textContent = localMembers.length + CMS.real_members.length;
+      document.getElementById("stPendingCalls").textContent = pendingCalls;
+      document.getElementById("stArticles").textContent = CMS.articles.filter(a => a.published !== false).length;
+      document.getElementById("stTickets").textContent = tickets.length;
+
+      const showSeeds = CMS.brand.show_seed_profiles !== false;
+      const b = document.getElementById("seedStatusBadge");
+      b.textContent = showSeeds ? "فعال (۱۰۰ پروفایل در نمایش)" : "خاموش (فقط اعضای واقعی)";
+    }
+
+    function toggleSeedProfiles() {
+      CMS.brand.show_seed_profiles = CMS.brand.show_seed_profiles === false ? true : false;
+      saveDraft();
+      showToast(CMS.brand.show_seed_profiles ? "✅ ۱۰۰ پروفایل اولیه فعال شد." : "✅ ۱۰۰ پروفایل اولیه خاموش شد (برای اعمال عمومی، دکمه انتشار سبز را بزنید).");
+    }
+
+    /* ==================== CALLS MODERATION ==================== */
+    function renderCallsAdmin() {
+      const localCalls = JSON.parse(localStorage.getItem("hnv_calls") || "[]");
+      const wrap = document.getElementById("callsAdminList");
+      const all = [
+        ...localCalls.map((c, idx) => ({ ...c, _src: "local", _idx: idx })),
+        ...CMS.calls.map((c, idx) => ({ ...c, _src: "cms", _idx: idx }))
+      ];
+      if (!all.length) {
+        wrap.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">فراخوانی ثبت نشده است.</p>`;
+        return;
+      }
+      wrap.innerHTML = all.map(c => `
+        <div class="item-row">
+          <div style="flex:1;min-width:240px;">
+            <strong style="color:var(--gold);">${esc(c.title)}</strong> <span class="badge">${esc(c.city)}</span>
+            <span class="badge" style="margin-right:4px;">${c.status === "approved" ? "منتشر شده ✔" : "در انتظار تایید ⏳"}</span>
+            <div style="font-size:0.8rem;color:var(--soft);margin-top:4px;">کارگردان/گروه: ${esc(c.director)} — ${esc(c.desc)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${c.status !== "approved" ? `<button class="btn btn-sm btn-emerald" onclick="approveCallItem('${c._src}', ${c._idx})">✔ تایید و انتشار</button>` : ""}
+            <button class="btn btn-sm btn-danger" onclick="deleteCallItem('${c._src}', ${c._idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function approveCallItem(src, idx) {
+      if (src === "local") {
+        const list = JSON.parse(localStorage.getItem("hnv_calls") || "[]");
+        const item = list.splice(idx, 1)[0];
+        if (item) {
+          item.status = "approved";
+          CMS.calls.unshift(item);
+          localStorage.setItem("hnv_calls", JSON.stringify(list));
+        }
+      } else if (CMS.calls[idx]) {
+        CMS.calls[idx].status = "approved";
+      }
+      saveDraft();
+      renderCallsAdmin();
+      showToast("✅ فراخوان تایید و به لیست عمومی اضافه شد.");
+    }
+
+    function deleteCallItem(src, idx) {
+      if (src === "local") {
+        const list = JSON.parse(localStorage.getItem("hnv_calls") || "[]");
+        list.splice(idx, 1);
+        localStorage.setItem("hnv_calls", JSON.stringify(list));
+      } else {
+        CMS.calls.splice(idx, 1);
+      }
+      saveDraft();
+      renderCallsAdmin();
+    }
+
+    function addOfficialCall() {
+      const title = prompt("عنوان فراخوان رسمی:");
+      if (!title) return;
+      const city = prompt("شهر اجرا:", "تهران") || "تهران";
+      const director = prompt("نام کارگردان / گروه تئاتر:", "گروه نمایش هنروندان") || "گروه نمایش";
+      const desc = prompt("شرح کوتاه شرایط و عوامل مورد نیاز:") || "";
+      CMS.calls.unshift({ id: "call-" + Date.now(), title, city, director, desc, status: "approved", date: new Date().toLocaleDateString("fa-IR") });
+      saveDraft();
+      renderCallsAdmin();
+      showToast("✅ فراخوان رسمی اضافه شد.");
+    }
+
+    /* ==================== REAL MEMBERS ==================== */
+    function renderMembersAdmin() {
+      const localM = JSON.parse(localStorage.getItem("hnv_real_members") || "[]");
+      const wrap = document.getElementById("membersAdminList");
+      const all = [
+        ...localM.map((m, i) => ({ ...m, _src: "local", _idx: i })),
+        ...CMS.real_members.map((m, i) => ({ ...m, _src: "cms", _idx: i }))
+      ];
+      if (!all.length) {
+        wrap.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">هنوز هنرمند واقعی ثبت نشده است. با دکمه بالا می‌توانید مستقیم هنرمند اضافه کنید.</p>`;
+        return;
+      }
+      wrap.innerHTML = all.map(m => `
+        <div class="item-row">
+          <div>
+            <strong>${esc(m.name)}</strong> — <span style="color:var(--gold);">${esc(m.role)}</span> (${esc(m.city)})
+            <div style="font-size:0.78rem;color:var(--soft);">موبایل: ${esc(m.mobile || "-")} | وضعیت: ${m.isPro ? "★ هنرمند برگزیده" : "عادی"}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${m._src === "local" ? `<button class="btn btn-sm btn-emerald" onclick="promoteMemberToCms(${m._idx})">انتشار عمومی در سایت</button>` : ""}
+            <button class="btn btn-sm btn-danger" onclick="deleteMemberItem('${m._src}', ${m._idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function promoteMemberToCms(idx) {
+      const list = JSON.parse(localStorage.getItem("hnv_real_members") || "[]");
+      const m = list.splice(idx, 1)[0];
+      if (m) {
+        m.isPro = true;
+        CMS.real_members.unshift(m);
+        localStorage.setItem("hnv_real_members", JSON.stringify(list));
+        saveDraft();
+        renderMembersAdmin();
+        showToast("✅ پرونده به لیست دائمی سایت منتقل شد.");
+      }
+    }
+
+    function deleteMemberItem(src, idx) {
+      if (src === "local") {
+        const list = JSON.parse(localStorage.getItem("hnv_real_members") || "[]");
+        list.splice(idx, 1);
+        localStorage.setItem("hnv_real_members", JSON.stringify(list));
+      } else {
+        CMS.real_members.splice(idx, 1);
+      }
+      saveDraft();
+      renderMembersAdmin();
+    }
+
+    function addRealMemberManual() {
+      const name = prompt("نام و نام خانوادگی هنرمند:");
+      if (!name) return;
+      const role = prompt("تخصص (مثلاً: بازیگر تئاتر / طراح نور):", "بازیگر تئاتر") || "هنرمند";
+      const city = prompt("شهر:", "تهران") || "تهران";
+      const dept = prompt("کد دپارتمان (actors / directors / stage-design / light-sound / backstage / media):", "actors") || "actors";
+      CMS.real_members.unshift({
+        id: "real_" + Date.now(), isReal: true, isPro: true, name, role, city, dept, exp: 5, ready: true,
+        skills: [role, city, "عضو برگزیده هنروندان"],
+        credits: "• عضو رسمی ثبت‌شده در دیوار هنرمندان (honarvandan.ir)"
+      });
+      saveDraft();
+      renderMembersAdmin();
+      showToast("✅ هنرمند جدید به لیست دائمی اضافه شد.");
+    }
+
+    /* ==================== ARTICLES EDITOR ==================== */
+    function rtCmd(cmd, val) { document.execCommand(cmd, false, val || null); document.getElementById("artEditor").focus(); }
+    function insertArtImg() {
+      const u = prompt("آدرس عکس (مثلاً uploads/photo.jpg یا لینک مستقیم):");
+      if (u) rtCmd("insertHTML", `<p><img src="${esc(u)}" style="max-width:100%;border-radius:12px;margin:10px 0;" /></p>`);
+    }
+    function newArticleForm() {
+      editingArtId = null;
+      document.getElementById("artTitle").value = "";
+      document.getElementById("artCat").value = "دانشنامه تئاتر";
+      document.getElementById("artImg").value = "";
+      document.getElementById("artExcerpt").value = "";
+      document.getElementById("artEditor").innerHTML = "";
+      document.getElementById("editingArtTag").textContent = "حالت: مقاله جدید";
+    }
+    function editArticle(id) {
+      const a = CMS.articles.find(x => x.id === id);
+      if (!a) return;
+      editingArtId = id;
+      document.getElementById("artTitle").value = a.title || "";
+      document.getElementById("artCat").value = a.cat || "";
+      document.getElementById("artImg").value = a.image || "";
+      document.getElementById("artExcerpt").value = a.excerpt || "";
+      document.getElementById("artEditor").innerHTML = a.body || "";
+      document.getElementById("editingArtTag").textContent = "در حال ویرایش: " + a.id;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function saveCurrentArticle() {
+      const title = document.getElementById("artTitle").value.trim();
+      if (!title) return showToast("عنوان مقاله الزامی است.", true);
+      const obj = {
+        id: editingArtId || ("art-" + Date.now()),
+        title,
+        cat: document.getElementById("artCat").value.trim() || "دانشنامه تئاتر",
+        image: document.getElementById("artImg").value.trim(),
+        excerpt: document.getElementById("artExcerpt").value.trim(),
+        body: document.getElementById("artEditor").innerHTML,
+        date: new Date().toISOString().slice(0, 10),
+        published: true
+      };
+      const idx = CMS.articles.findIndex(x => x.id === obj.id);
+      if (idx >= 0) CMS.articles[idx] = obj;
+      else CMS.articles.unshift(obj);
+      saveDraft();
+      renderArticlesAdmin();
+      newArticleForm();
+      showToast("✅ مقاله ذخیره شد (برای نمایش در گوگل و سایت، دکمه سبز انتشار را بزنید).");
+    }
+    function renderArticlesAdmin() {
+      document.getElementById("articlesAdminList").innerHTML = CMS.articles.map((a, i) => `
+        <div class="item-row">
+          <div>
+            <strong>${esc(a.title)}</strong> <span class="badge">${esc(a.cat)}</span>
+            <div style="font-size:0.76rem;color:var(--muted);">لینک سئو: ?article=${esc(a.id)} | تاریخ: ${esc(a.date)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="editArticle('${esc(a.id)}')">✏️ ویرایش</button>
+            <button class="btn btn-sm btn-danger" onclick="CMS.articles.splice(${i},1);saveDraft();renderArticlesAdmin();">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ==================== MENUS & DROPDOWN SUB-MENUS ==================== */
+    function renderMenusAdmin() {
+      document.getElementById("menusAdminList").innerHTML = CMS.menus.map((m, i) => {
+        if (!Array.isArray(m.children)) m.children = [];
+        const subs = m.children.map((s, si) => `
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px;border-radius:9px;background:var(--input);border:1px dashed var(--border-strong);">
+            <span style="font-size:0.78rem;color:var(--gold);">↳ زیرمنو:</span>
+            <input class="input" value="${esc(s.label_fa)}" onchange="CMS.menus[${i}].children[${si}].label_fa=this.value;saveDraft();" />
+            <input class="input" dir="ltr" value="${esc(s.href)}" onchange="CMS.menus[${i}].children[${si}].href=this.value;saveDraft();" />
+            <button class="btn btn-sm btn-danger" onclick="CMS.menus[${i}].children.splice(${si},1);saveDraft();renderMenusAdmin();">✕</button>
+          </div>
+        `).join("");
+        return `
+          <div class="item-row" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input class="input" style="flex:1;min-width:160px;" value="${esc(m.label_fa)}" onchange="CMS.menus[${i}].label_fa=this.value;saveDraft();" />
+              <input class="input" style="flex:1;min-width:160px;" dir="ltr" value="${esc(m.href)}" onchange="CMS.menus[${i}].href=this.value;saveDraft();" />
+              <button class="btn btn-sm btn-amber" onclick="addSubMenu(${i})">➕ زیرمنو</button>
+              <button class="btn btn-sm" onclick="moveMenu(${i},-1)">↑</button>
+              <button class="btn btn-sm" onclick="moveMenu(${i},1)">↓</button>
+              <button class="btn btn-sm btn-danger" onclick="CMS.menus.splice(${i},1);saveDraft();renderMenusAdmin();">✕</button>
+            </div>
+            ${subs ? `<div style="padding-right:20px;">${subs}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+    function addMenu() { CMS.menus.push({ id: "m-" + Date.now(), label_fa: "منوی جدید", href: "#artists-wall", children: [] }); saveDraft(); renderMenusAdmin(); }
+    function addSubMenu(i) { CMS.menus[i].children.push({ id: "sm-" + Date.now(), label_fa: "زیرمنوی جدید", href: "#dept-actors" }); saveDraft(); renderMenusAdmin(); }
+    function moveMenu(i, d) {
+      const ni = i + d;
+      if (ni < 0 || ni >= CMS.menus.length) return;
+      [CMS.menus[i], CMS.menus[ni]] = [CMS.menus[ni], CMS.menus[i]];
+      saveDraft(); renderMenusAdmin();
+    }
+
+    /* ==================== MEDIA UPLOADER ==================== */
+    async function handleMediaUpload(files) {
+      const gh = getGhConfig();
+      for (const f of files) {
+        const clean = Date.now() + "_" + f.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+        let url = dataUrl;
+        if (gh && gh.owner && gh.repo && gh.token) {
+          showToast(`⏳ در حال آپلود ${f.name} در پوشه uploads گیت‌هاب...`);
+          const ok = await githubPutFile(gh, `uploads/${clean}`, dataUrl.split(",")[1], `Upload ${clean}`, true);
+          if (ok) { url = `uploads/${clean}`; showToast(`✅ ${f.name} آپلود شد.`); }
+        }
+        CMS.media.unshift({ name: clean, orig: f.name, url });
+      }
+      saveDraft();
+      renderMediaAdmin();
+    }
+    function renderMediaAdmin() {
+      const g = document.getElementById("mediaAdminGrid");
+      if (!CMS.media.length) { g.innerHTML = `<p style="color:var(--muted);font-size:0.83rem;">هنوز عکسی آپلود نشده است.</p>`; return; }
+      g.innerHTML = CMS.media.map((m, i) => `
+        <div class="media-card">
+          <div class="media-prev"><img src="${m.url.startsWith("data:") ? m.url : "../" + m.url}" /></div>
+          <div style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.orig)}</div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${esc(m.url)}');showToast('کپی شد.')">کپی</button>
+            <button class="btn btn-sm btn-amber" onclick="document.getElementById('artImg').value='${esc(m.url)}';showToast('در مقاله قرار گرفت.')">درج</button>
+            <button class="btn btn-sm btn-danger" onclick="CMS.media.splice(${i},1);saveDraft();renderMediaAdmin();">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ==================== TICKETS ==================== */
+    function renderTicketsAdmin() {
+      const list = JSON.parse(localStorage.getItem("hnv_tickets") || "[]");
+      const wrap = document.getElementById("ticketsAdminList");
+      if (!list.length) { wrap.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">تیکتی در حافظه مرورگر ثبت نشده است.</p>`; return; }
+      wrap.innerHTML = list.map((t, i) => `
+        <div class="item-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;">
+            <strong style="color:var(--gold);">${esc(t.code)} — ${esc(t.name)} (${esc(t.contact)})</strong>
+            <span class="badge">${esc(t.status)}</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--soft);">${esc(t.message)}</p>
+          <textarea id="tkRep_${i}" rows="2" placeholder="پاسخ رسمی تیم هنروندان...">${esc(t.reply || "")}</textarea>
+          <div><button class="btn btn-sm btn-emerald" onclick="replyTicket(${i})">ثبت پاسخ</button></div>
+        </div>
+      `).join("");
+    }
+    function replyTicket(i) {
+      const list = JSON.parse(localStorage.getItem("hnv_tickets") || "[]");
+      if (list[i]) {
+        list[i].reply = document.getElementById("tkRep_" + i).value.trim();
+        list[i].status = "پاسخ داده شده ✔";
+        localStorage.setItem("hnv_tickets", JSON.stringify(list));
+        renderTicketsAdmin();
+        showToast("✅ پاسخ تیکت ثبت شد.");
+      }
+    }
+
+    /* ==================== GITHUB DIRECT PUBLISH & AUTO SITEMAP ==================== */
+    function getGhConfig() { try { return JSON.parse(localStorage.getItem("hnv_gh_cfg") || "null"); } catch (_) { return null; } }
+    function saveGhConfig() {
+      const cfg = {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        token: document.getElementById("ghToken").value.trim()
+      };
+      localStorage.setItem("hnv_gh_cfg", JSON.stringify(cfg));
+      showToast("✅ تنظیمات اتصال گیت‌هاب ذخیره شد.");
+    }
+
+    async function githubPutFile(gh, path, contentStr, message, isRawB64) {
+      const apiUrl = `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`;
+      let sha = undefined;
+      try {
+        const getR = await fetch(apiUrl, { headers: { Authorization: "Bearer " + gh.token, Accept: "application/vnd.github+json" } });
+        if (getR.ok) { const gd = await getR.json(); sha = gd.sha; }
+      } catch (_) {}
+
+      const b64 = isRawB64 ? contentStr : btoa(unescape(encodeURIComponent(contentStr)));
+      const putR = await fetch(apiUrl, {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + gh.token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message, content: b64, sha })
+      });
+      return putR.ok;
+    }
+
+    function buildSitemapXml() {
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = [{ loc: "https://honarvandan.ir/", lastmod: today, freq: "daily", prio: "1.0" }];
+      (CMS.articles || []).filter(a => a.published !== false).forEach(a => {
+        urls.push({ loc: `https://honarvandan.ir/?article=${encodeURIComponent(a.id)}`, lastmod: a.date || today, freq: "weekly", prio: "0.8" });
+      });
+      const items = urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join("\n");
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;
+    }
+
+    function downloadSiteJson() {
+      const blob = new Blob([JSON.stringify(CMS, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "site-content.json"; a.click();
+      showToast("📥 فایل site-content.json دانلود شد (در پوشه data گیت‌هاب جایگزین کنید).");
+    }
+
+    function downloadSitemapXml() {
+      const blob = new Blob([buildSitemapXml()], { type: "application/xml;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sitemap.xml"; a.click();
+      showToast("📥 فایل sitemap.xml دانلود شد.");
+    }
+
+    async function publishSitemapOnly() {
+      const gh = getGhConfig();
+      if (!gh || !gh.token) { openTab("github"); return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید.", true); }
+      showToast("⏳ در حال به‌روزرسانی sitemap.xml...");
+      const ok = await githubPutFile(gh, "sitemap.xml", buildSitemapXml(), "Auto-update sitemap.xml via Honarvandan CMS");
+      showToast(ok ? "✅ نقشه سایت (sitemap.xml) روی honarvandan.ir به‌روزرسانی شد." : "❌ خطا در اتصال گیت‌هاب!", !ok);
+    }
+
+    async function publishToGithub() {
+      saveDraft();
+      const gh = getGhConfig();
+      if (!gh || !gh.token) { openTab("github"); return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید (یا با «دانلود JSON دستی» فایل را آپلود کنید).", true); }
+      showToast("⏳ در حال انتشار تغییرات و sitemap.xml روی honarvandan.ir...");
+      const ok1 = await githubPutFile(gh, "data/site-content.json", JSON.stringify(CMS, null, 2), "CMS Update via Honarvandan Panel");
+      if (ok1) {
+        await githubPutFile(gh, "sitemap.xml", buildSitemapXml(), "Auto-sync sitemap.xml via Honarvandan CMS");
+        showToast("🚀 عالی! تمام تغییرات و نقشه سایت منتشر شدند و ظرف ۱ دقیقه روی honarvandan.ir اعمال می‌شود.");
+      } else {
+        showToast("❌ خطا در انتشار! دسترسی Contents: Read and write توکن را بررسی کنید.", true);
+      }
+    }
+
+    if (sessionStorage.getItem("hnv_admin_auth") === "1") unlockAdmin();
+  </script>
+</body>
+</html>
