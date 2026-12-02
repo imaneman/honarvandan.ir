@@ -1,0 +1,20 @@
+{
+  "name": "هنروندان | دیوار و تابلو اعلانات تخصصی هنرمندان",
+  "short_name": "هنروندان",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0E11",
+  "theme_color": "#8B1E3F",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
