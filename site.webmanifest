@@ -1,10 +1,10 @@
 {
-  "name": "هنروندان | دیوار و تابلو اعلانات تخصصی هنرمندان",
+  "name": "هنروندان | دیوار و شبکه تخصصی هنرمندان تئاتر",
   "short_name": "هنروندان",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0D0E11",
-  "theme_color": "#8B1E3F",
+  "background_color": "#0B1120",
+  "theme_color": "#06B6D4",
   "icons": [
     {
       "src": "/apple-touch-icon.png",
