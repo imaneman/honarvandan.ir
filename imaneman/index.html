@@ -9,34 +9,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0D0E11;
-      --surface: #14161C;
-      --card: #1A1D26;
-      --input: #0B0C10;
-      --border: rgba(212, 175, 55, 0.22);
-      --border-strong: rgba(212, 175, 55, 0.48);
+      --bg: #0B1120;
+      --surface: #111827;
+      --card: #172033;
+      --input: #0D1526;
+      --border: rgba(34, 211, 238, 0.22);
+      --border-strong: rgba(34, 211, 238, 0.48);
       --text: #F8FAFC;
-      --soft: #B4BCCB;
-      --muted: #7C8496;
-      --crimson: #8B1E3F;
-      --crimson-bright: #BE1E2D;
-      --gold: #D4AF37;
-      --amber: #E65C00;
+      --soft: #CBD5E1;
+      --muted: #94A3B8;
+      --crimson: #06B6D4;
+      --crimson-bright: #0284C7;
+      --gold: #22D3EE;
+      --yellow: #FACC15;
+      --amber: #F97316;
       --emerald: #10B981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Vazirmatn", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    body {
+      font-family: "Vazirmatn", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(6, 182, 212, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.12), transparent 38%),
+        radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 48px 48px, 48px 48px;
+      color: var(--text); min-height: 100vh;
+    }
 
     /* Login Gate */
     .login-wrap {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at 20% 20%, rgba(139,30,63,0.28), transparent 45%),
-                  radial-gradient(circle at 80% 80%, rgba(212,175,55,0.14), transparent 45%);
     }
     .login-card {
       width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border-strong);
       border-radius: 24px; padding: 30px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); text-align: center;
     }
+    .pulse-pill {
+      display: inline-block; background: #F97316; color: #fff; font-size: 0.7rem; font-weight: 900;
+      padding: 1px 7px; border-radius: 999px; margin-right: 4px; animation: pulseB 1.4s infinite;
+    }
+    @keyframes pulseB { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
 
     /* Layout */
     .app { display: none; min-height: 100vh; }
@@ -55,7 +70,7 @@
       color: var(--soft); padding: 10px 12px; border-radius: 11px; font-family: inherit;
       font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
     }
-    .tab-btn:hover { background: rgba(139,30,63,0.22); color: #fff; }
+    .tab-btn:hover { background: rgba(6,182,212,0.18); color: #fff; }
     .tab-btn.active { background: linear-gradient(135deg, var(--crimson), var(--crimson-bright)); color: #fff; border-color: var(--gold); }
 
     .main { padding: 22px 26px; overflow-y: auto; }
@@ -97,7 +112,7 @@
     .btn-primary { background: linear-gradient(135deg, var(--crimson), var(--crimson-bright)); border-color: var(--gold); color: #fff; }
     .btn-emerald { background: linear-gradient(135deg, #059669, #10B981); border-color: #34D399; color: #fff; }
     .btn-amber { background: linear-gradient(135deg, var(--amber), #D97706); border-color: #FDE047; color: #fff; }
-    .btn-danger { background: rgba(190,30,45,0.22); border-color: #BE1E2D; color: #FDA4AF; }
+    .btn-danger { background: rgba(249,115,22,0.18); border-color: #F97316; color: #FDBA74; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
     .item-row {
@@ -105,7 +120,7 @@
       padding: 13px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 10px;
     }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; background: rgba(212,175,55,0.16); color: var(--gold); }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; background: rgba(34,211,238,0.16); color: var(--gold); }
 
     /* Rich Text Editor */
     .rt-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: var(--card); border: 1px solid var(--border); border-bottom: none; border-radius: 10px 10px 0 0; }
@@ -180,11 +195,12 @@
           <img src="../favicon.svg" width="38" height="38" style="border-radius:10px;border:1px solid var(--gold);" />
           <div>
             <strong style="display:block;color:var(--gold);font-size:0.98rem;">مدیریت هنروندان</strong>
-            <span style="font-size:0.72rem;color:var(--muted);">honarvandan.ir CMS v1.0</span>
+            <span style="font-size:0.72rem;color:var(--muted);">honarvandan.ir CMS v2.0</span>
           </div>
         </div>
         <nav class="side-nav">
           <button class="tab-btn active" onclick="openTab('dashboard', this)">📊 داشبورد و سئو خودکار</button>
+          <button class="tab-btn" onclick="openTab('cloud', this)">☁️ تایید اکانت‌ها و شبکه ابری <span id="cloudAlertPill" class="pulse-pill" style="display:none;">0</span></button>
           <button class="tab-btn" onclick="openTab('calls', this)">📢 تایید فراخوان‌های نمایش</button>
           <button class="tab-btn" onclick="openTab('members', this)">🎭 مدیریت هنرمندان و پروفایل‌ها</button>
           <button class="tab-btn" onclick="openTab('articles', this)">📝 ویرایشگر مقالات (شبیه ورد)</button>
@@ -256,6 +272,51 @@
             <label style="font-size:0.8rem;color:var(--soft);">کد HTML نماد اعتماد الکترونیکی (eNAMAD) — پس از دریافت اینجا پیست کنید:</label>
             <textarea id="setEnamad" rows="2" dir="ltr" placeholder="<a referrerpolicy='origin' ...>" onchange="CMS.brand.enamad_html=this.value;saveDraft();"></textarea>
           </div>
+        </div>
+      </section>
+
+      
+      <!-- 1.5. CLOUD SOCIAL NETWORK & ACCOUNT APPROVALS -->
+      <section id="tab-cloud" class="panel">
+        <div class="card" style="border-color:rgba(16,185,129,0.45);">
+          <div class="card-title">
+            <span>☁️ اتصال دیتابیس ابری رایگان (Google Sheets + Apps Script)</span>
+            <span class="badge" id="cloudConnBadge">در انتظار تنظیم لینک</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--soft);margin-bottom:12px;">
+            برای فعال شدن <strong>ثبت‌نام واقعی هنرمندان، تایید اکانت توسط شما، دنبال‌کردن (Follow)، دیدگاه عمومی، پیام خصوصی (دایرکت) و تیکت‌های زنده</strong> بین همه دستگاه‌ها، لینک وب‌اپ Google Apps Script را اینجا قرار داده و دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong> را بزنید.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input id="setCloudApiUrl" class="input" dir="ltr" style="flex:1;min-width:260px;" placeholder="https://script.google.com/macros/s/.../exec" onchange="CMS.brand.cloud_api_url=this.value.trim();CMS.brand.support_webhook_url=this.value.trim();saveDraft();" />
+            <button type="button" class="btn btn-emerald btn-sm" onclick="syncCloudAdmin(true)">🔄 همگام‌سازی و تست زنده</button>
+            <button type="button" class="btn btn-amber btn-sm" onclick="copyAppsScriptCode()">📋 کپی کد Google Apps Script</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>👥 تایید و فعال‌سازی اکانت هنرمندان (ثبت‌نام‌های جدید)</span>
+            <span class="badge" id="pendingUsersCountBadge">۰ در انتظار تایید</span>
+          </div>
+          <p style="font-size:0.81rem;color:var(--soft);margin-bottom:12px;">
+            هر هنرمندی که فرم ساخت کارت را با نام کاربری و رمز عبور پر کند، اینجا با وضعیت <strong>در انتظار تایید</strong> ظاهر می‌شود. با کلیک روی «✅ تایید و فعال‌سازی»، اکانت او فوری فعال شده و در صدر دیوار سایت نمایش داده می‌شود.
+          </p>
+          <div id="cloudUsersList"><p style="color:var(--muted);font-size:0.83rem;">برای مشاهده ثبت‌نام‌ها، لینک ابری را وصل کنید یا ثبت‌نام‌های محلی را بررسی نمایید.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📢 تایید فراخوان‌های ابری کاربران</span></div>
+          <div id="cloudCallsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>💬 نظارت بر دیدگاه‌های عمومی زیر کارت هنرمندان</span></div>
+          <div id="cloudCommentsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📩 صندوق زنده تیکت‌های پشتیبانی (HNV) از گوگل شیت</span></div>
+          <div id="cloudTicketsList"></div>
         </div>
       </section>
 
@@ -997,6 +1058,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       if (tabId === "security") renderSecurityTab();
+      if (tabId === "cloud") syncCloudAdmin(false);
     }
 
     /* ==================== LOAD & SAVE CMS ==================== */
@@ -1027,6 +1089,9 @@
       document.getElementById("setHeroLead").value = CMS.brand.hero_lead || "";
       document.getElementById("setEnamad").value = CMS.brand.enamad_html || "";
       document.getElementById("setWebhook").value = CMS.brand.support_webhook_url || "";
+      const cInp = document.getElementById("setCloudApiUrl");
+      if (cInp) cInp.value = CMS.brand.cloud_api_url || CMS.brand.support_webhook_url || "";
+      syncCloudAdmin(false);
 
       renderAllAdmin();
     }
@@ -1436,6 +1501,194 @@
         showToast("❌ خطا در انتشار! دسترسی Contents: Read and write توکن را بررسی کنید.", true);
       }
     }
+
+    
+    /* ==================== CLOUD SOCIAL HUB (GOOGLE APPS SCRIPT) ==================== */
+    const APPS_SCRIPT_SOURCE = "/**\n * ==============================================================================\n * Honarvandan.ir v2.0 — Cloud Social & Divar-Style Interactive Backend\n * Hosted FREE on Google Sheets + Google Apps Script (Zero server cost)\n * ==============================================================================\n * Instructions:\n * 1. Open sheets.google.com -> Create a new Google Sheet (\"Honarvandan DB\").\n * 2. Menu: Extensions (افزونه‌ها) -> Apps Script.\n * 3. Delete existing code, paste this ENTIRE script, and click Save.\n * 4. Click Deploy (استقرار) -> New deployment -> Web app:\n *      - Execute as: Me (خودم)\n *      - Who has access: Anyone (همه)\n * 5. Copy the Web App URL (https://script.google.com/macros/s/.../exec)\n *    and paste it into Honarvandan Admin Panel -> Cloud Tab -> Publish.\n */\n\nvar SHEETS_SCHEMA = {\n  Users: [\"id\", \"username\", \"passHash\", \"name\", \"mobile\", \"dept\", \"role\", \"city\", \"exp\", \"specs\", \"bio\", \"skills\", \"credits\", \"videoUrl\", \"ready\", \"status\", \"isPro\", \"createdAt\"],\n  Calls: [\"id\", \"authorUser\", \"authorName\", \"title\", \"city\", \"director\", \"dept\", \"desc\", \"status\", \"date\"],\n  Follows: [\"id\", \"followerUser\", \"targetId\", \"createdAt\"],\n  Comments: [\"id\", \"targetId\", \"authorUser\", \"authorName\", \"text\", \"reported\", \"createdAt\"],\n  Messages: [\"id\", \"fromUser\", \"fromName\", \"toUser\", \"toName\", \"text\", \"read\", \"createdAt\"],\n  Collaborations: [\"id\", \"fromUser\", \"fromName\", \"toUser\", \"toName\", \"projectTitle\", \"message\", \"status\", \"createdAt\"],\n  Tickets: [\"code\", \"name\", \"contact\", \"message\", \"reply\", \"status\", \"date\"]\n};\n\nfunction getOrInitSheet(name) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(name);\n  if (!sh) {\n    sh = ss.insertSheet(name);\n    sh.appendRow(SHEETS_SCHEMA[name]);\n    sh.setFrozenRows(1);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(SHEETS_SCHEMA[name]);\n  }\n  return sh;\n}\n\nfunction sheetToObjects(name) {\n  var sh = getOrInitSheet(name);\n  var vals = sh.getDataRange().getValues();\n  if (vals.length <= 1) return [];\n  var headers = vals[0];\n  var out = [];\n  for (var i = 1; i < vals.length; i++) {\n    var obj = {};\n    for (var j = 0; j < headers.length; j++) {\n      obj[headers[j]] = vals[i][j];\n    }\n    obj._row = i + 1;\n    out.push(obj);\n  }\n  return out;\n}\n\nfunction jsonOut(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction sanitizePublicUser(u) {\n  return {\n    id: String(u.id || \"\"),\n    username: String(u.username || \"\"),\n    name: String(u.name || \"\"),\n    dept: String(u.dept || \"actors\"),\n    role: String(u.role || \"\"),\n    city: String(u.city || \"\"),\n    exp: Number(u.exp || 2),\n    specs: String(u.specs || \"\"),\n    bio: String(u.bio || \"\"),\n    skills: String(u.skills || \"\").split(\"|\").map(function(s){ return s.trim(); }).filter(Boolean),\n    credits: String(u.credits || \"\"),\n    videoUrl: String(u.videoUrl || \"\"),\n    ready: String(u.ready) === \"true\" || u.ready === true,\n    status: String(u.status || \"pending\"),\n    isPro: String(u.isPro) === \"true\" || u.isPro === true,\n    isReal: true,\n    createdAt: String(u.createdAt || \"\")\n  };\n}\n\nfunction doGet(e) {\n  var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : \"public_feed\";\n\n  if (action === \"ping\") {\n    return jsonOut({ ok: true, service: \"Honarvandan Cloud v2.0\" });\n  }\n\n  if (action === \"public_feed\") {\n    var users = sheetToObjects(\"Users\").filter(function(u){ return String(u.status) === \"approved\"; }).map(sanitizePublicUser).reverse();\n    var calls = sheetToObjects(\"Calls\").filter(function(c){ return String(c.status) === \"approved\"; }).reverse();\n    var follows = sheetToObjects(\"Follows\");\n    var comments = sheetToObjects(\"Comments\").reverse();\n    return jsonOut({ ok: true, users: users, calls: calls, follows: follows, comments: comments });\n  }\n\n  if (action === \"user_dashboard\") {\n    var uname = String(e.parameter.username || \"\").trim().toLowerCase();\n    var passHash = String(e.parameter.passHash || \"\").trim();\n    var allUsers = sheetToObjects(\"Users\");\n    var me = null;\n    for (var i = 0; i < allUsers.length; i++) {\n      if (String(allUsers[i].username).toLowerCase() === uname && String(allUsers[i].passHash) === passHash) {\n        me = allUsers[i];\n        break;\n      }\n    }\n    if (!me) return jsonOut({ ok: false, error: \"نام کاربری یا رمز عبور نادرست است.\" });\n    if (String(me.status) === \"pending\") return jsonOut({ ok: false, error: \"اکانت شما ثبت شده و در انتظار تایید مدیریت هنروندان است.\" });\n    if (String(me.status) === \"suspended\") return jsonOut({ ok: false, error: \"حساب کاربری شما توسط مدیریت مسدود یا معلق شده است.\" });\n\n    var myCalls = sheetToObjects(\"Calls\").filter(function(c){ return String(c.authorUser).toLowerCase() === uname; }).reverse();\n    var allFollows = sheetToObjects(\"Follows\");\n    var followers = allFollows.filter(function(f){ return String(f.targetId).toLowerCase() === uname || String(f.targetId) === String(me.id); });\n    var following = allFollows.filter(function(f){ return String(f.followerUser).toLowerCase() === uname; });\n    var msgs = sheetToObjects(\"Messages\").filter(function(m){\n      return String(m.toUser).toLowerCase() === uname || String(m.fromUser).toLowerCase() === uname;\n    }).reverse();\n    var collabs = sheetToObjects(\"Collaborations\").filter(function(c){\n      return String(c.toUser).toLowerCase() === uname || String(c.fromUser).toLowerCase() === uname;\n    }).reverse();\n\n    var pubMe = sanitizePublicUser(me);\n    pubMe.mobile = String(me.mobile || \"\");\n    return jsonOut({ ok: true, user: pubMe, myCalls: myCalls, followers: followers, following: following, messages: msgs, collaborations: collabs });\n  }\n\n  if (action === \"track_ticket\") {\n    var code = String(e.parameter.code || \"\").trim().toUpperCase();\n    var tickets = sheetToObjects(\"Tickets\");\n    for (var t = 0; t < tickets.length; t++) {\n      if (String(tickets[t].code).toUpperCase() === code) {\n        return jsonOut({ ok: true, ticket: tickets[t] });\n      }\n    }\n    return jsonOut({ ok: true, ticket: null });\n  }\n\n  if (action === \"admin_sync\") {\n    var usersA = sheetToObjects(\"Users\").map(function(u){\n      var x = sanitizePublicUser(u);\n      x.mobile = String(u.mobile || \"\");\n      return x;\n    }).reverse();\n    var callsA = sheetToObjects(\"Calls\").reverse();\n    var commentsA = sheetToObjects(\"Comments\").reverse();\n    var ticketsA = sheetToObjects(\"Tickets\").reverse();\n    return jsonOut({ ok: true, users: usersA, calls: callsA, comments: commentsA, tickets: ticketsA });\n  }\n\n  return jsonOut({ ok: false, error: \"Unknown action\" });\n}\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    var data = JSON.parse(e.postData.contents || \"{}\");\n    var action = String(data.action || \"\");\n    var nowStr = Utilities.formatDate(new Date(), \"Asia/Tehran\", \"yyyy/MM/dd HH:mm\");\n\n    // 1. REGISTER ARTIST ACCOUNT (Pending Admin Approval)\n    if (action === \"register\") {\n      var shU = getOrInitSheet(\"Users\");\n      var existing = sheetToObjects(\"Users\");\n      var uname = String(data.username || \"\").trim().toLowerCase();\n      if (uname.length < 4) return jsonOut({ ok: false, error: \"نام کاربری باید حداقل ۴ کاراکتر انگلیسی باشد.\" });\n      for (var i = 0; i < existing.length; i++) {\n        if (String(existing[i].username).toLowerCase() === uname) {\n          return jsonOut({ ok: false, error: \"این نام کاربری قبلاً انتخاب شده است؛ نام کاربری دیگری وارد کنید.\" });\n        }\n      }\n      var uid = \"u_\" + Date.now();\n      shU.appendRow([\n        uid, uname, String(data.passHash || \"\"), String(data.name || \"\"),\n        String(data.mobile || \"\"), String(data.dept || \"actors\"), String(data.role || \"\"),\n        String(data.city || \"\"), Number(data.exp || 2), String(data.specs || \"\"),\n        String(data.bio || \"\"), String(data.skills || \"\"), String(data.credits || \"\"),\n        String(data.videoUrl || \"\"), \"true\", \"pending\", \"false\", nowStr\n      ]);\n      return jsonOut({ ok: true, id: uid, status: \"pending\", message: \"ثبت‌نام انجام شد! اکانت شما پس از تایید مدیریت فعال خواهد شد.\" });\n    }\n\n    // 2. LOGIN ARTIST ACCOUNT\n    if (action === \"login\") {\n      var lUser = String(data.username || \"\").trim().toLowerCase();\n      var lHash = String(data.passHash || \"\").trim();\n      var users = sheetToObjects(\"Users\");\n      for (var j = 0; j < users.length; j++) {\n        if (String(users[j].username).toLowerCase() === lUser && String(users[j].passHash) === lHash) {\n          var st = String(users[j].status || \"pending\");\n          if (st === \"pending\") return jsonOut({ ok: false, status: \"pending\", error: \"اکانت شما با موفقیت ثبت شده و در صف تایید مدیریت هنروندان است. لطفاً تا فعال‌سازی منتظر بمانید.\" });\n          if (st === \"suspended\") return jsonOut({ ok: false, status: \"suspended\", error: \"حساب کاربری شما توسط مدیریت غیرفعال شده است.\" });\n          var pub = sanitizePublicUser(users[j]);\n          pub.mobile = String(users[j].mobile || \"\");\n          return jsonOut({ ok: true, user: pub });\n        }\n      }\n      return jsonOut({ ok: false, error: \"نام کاربری یا رمز عبور اشتباه است.\" });\n    }\n\n    // 3. UPDATE OWN PROFILE & RESUME\n    if (action === \"update_profile\") {\n      var uSh = getOrInitSheet(\"Users\");\n      var uRows = sheetToObjects(\"Users\");\n      var un = String(data.username || \"\").trim().toLowerCase();\n      var ph = String(data.passHash || \"\").trim();\n      for (var k = 0; k < uRows.length; k++) {\n        if (String(uRows[k].username).toLowerCase() === un && String(uRows[k].passHash) === ph) {\n          var r = uRows[k]._row;\n          if (data.name !== undefined) uSh.getRange(r, 4).setValue(String(data.name));\n          if (data.mobile !== undefined) uSh.getRange(r, 5).setValue(String(data.mobile));\n          if (data.dept !== undefined) uSh.getRange(r, 6).setValue(String(data.dept));\n          if (data.role !== undefined) uSh.getRange(r, 7).setValue(String(data.role));\n          if (data.city !== undefined) uSh.getRange(r, 8).setValue(String(data.city));\n          if (data.exp !== undefined) uSh.getRange(r, 9).setValue(Number(data.exp));\n          if (data.specs !== undefined) uSh.getRange(r, 10).setValue(String(data.specs));\n          if (data.bio !== undefined) uSh.getRange(r, 11).setValue(String(data.bio));\n          if (data.skills !== undefined) uSh.getRange(r, 12).setValue(String(data.skills));\n          if (data.credits !== undefined) uSh.getRange(r, 13).setValue(String(data.credits));\n          if (data.videoUrl !== undefined) uSh.getRange(r, 14).setValue(String(data.videoUrl));\n          if (data.ready !== undefined) uSh.getRange(r, 15).setValue(data.ready ? \"true\" : \"false\");\n          return jsonOut({ ok: true });\n        }\n      }\n      return jsonOut({ ok: false, error: \"احراز هویت نامعتبر است.\" });\n    }\n\n    // 4. CREATE CASTING CALL (Pending Admin Approval)\n    if (action === \"create_call\") {\n      var shC = getOrInitSheet(\"Calls\");\n      var cid = \"call_\" + Date.now();\n      shC.appendRow([\n        cid, String(data.authorUser || \"guest\"), String(data.authorName || data.director || \"\"),\n        String(data.title || \"\"), String(data.city || \"\"), String(data.director || \"\"),\n        String(data.dept || \"بازیگری و اجرا\"), String(data.desc || \"\"),\n        String(data.status || \"pending\"), nowStr\n      ]);\n      return jsonOut({ ok: true, id: cid });\n    }\n\n    // 5. TOGGLE FOLLOW / UNFOLLOW\n    if (action === \"toggle_follow\") {\n      var shF = getOrInitSheet(\"Follows\");\n      var fRows = sheetToObjects(\"Follows\");\n      var fUser = String(data.followerUser || \"\").trim().toLowerCase();\n      var tId = String(data.targetId || \"\").trim();\n      for (var f = 0; f < fRows.length; f++) {\n        if (String(fRows[f].followerUser).toLowerCase() === fUser && String(fRows[f].targetId) === tId) {\n          shF.deleteRow(fRows[f]._row);\n          return jsonOut({ ok: true, following: false });\n        }\n      }\n      shF.appendRow([\"flw_\" + Date.now(), fUser, tId, nowStr]);\n      return jsonOut({ ok: true, following: true });\n    }\n\n    // 6. POST PUBLIC COMMENT ON ARTIST CARD\n    if (action === \"add_comment\") {\n      var shCm = getOrInitSheet(\"Comments\");\n      var cmId = \"cm_\" + Date.now();\n      shCm.appendRow([cmId, String(data.targetId || \"\"), String(data.authorUser || \"\"), String(data.authorName || \"\"), String(data.text || \"\"), \"0\", nowStr]);\n      return jsonOut({ ok: true, id: cmId });\n    }\n\n    // 7. REPORT COMMENT\n    if (action === \"report_comment\") {\n      var shCmR = getOrInitSheet(\"Comments\");\n      var cmRows = sheetToObjects(\"Comments\");\n      for (var m = 0; m < cmRows.length; m++) {\n        if (String(cmRows[m].id) === String(data.id)) {\n          var cnt = Number(cmRows[m].reported || 0) + 1;\n          shCmR.getRange(cmRows[m]._row, 6).setValue(cnt);\n          return jsonOut({ ok: true, reported: cnt });\n        }\n      }\n      return jsonOut({ ok: false });\n    }\n\n    // 8. SEND PRIVATE DIRECT MESSAGE\n    if (action === \"send_dm\") {\n      var shM = getOrInitSheet(\"Messages\");\n      var mid = \"dm_\" + Date.now();\n      shM.appendRow([mid, String(data.fromUser || \"\"), String(data.fromName || \"\"), String(data.toUser || \"\"), String(data.toName || \"\"), String(data.text || \"\"), \"false\", nowStr]);\n      return jsonOut({ ok: true, id: mid });\n    }\n\n    // 9. MARK DMs READ\n    if (action === \"mark_dm_read\") {\n      var shMR = getOrInitSheet(\"Messages\");\n      var mRows = sheetToObjects(\"Messages\");\n      var meU = String(data.username || \"\").toLowerCase();\n      for (var mr = 0; mr < mRows.length; mr++) {\n        if (String(mRows[mr].toUser).toLowerCase() === meU && String(mRows[mr].read) !== \"true\") {\n          shMR.getRange(mRows[mr]._row, 7).setValue(\"true\");\n        }\n      }\n      return jsonOut({ ok: true });\n    }\n\n    // 10. SEND COLLABORATION INVITE & UPDATE STATUS\n    if (action === \"send_collab\") {\n      var shCol = getOrInitSheet(\"Collaborations\");\n      var colId = \"col_\" + Date.now();\n      shCol.appendRow([colId, String(data.fromUser || \"\"), String(data.fromName || \"\"), String(data.toUser || \"\"), String(data.toName || \"\"), String(data.projectTitle || \"پروژه نمایشی\"), String(data.message || \"\"), \"pending\", nowStr]);\n      return jsonOut({ ok: true, id: colId });\n    }\n\n    if (action === \"update_collab_status\") {\n      var shColU = getOrInitSheet(\"Collaborations\");\n      var cRows = sheetToObjects(\"Collaborations\");\n      for (var ci = 0; ci < cRows.length; ci++) {\n        if (String(cRows[ci].id) === String(data.id)) {\n          shColU.getRange(cRows[ci]._row, 8).setValue(String(data.status || \"accepted\"));\n          return jsonOut({ ok: true });\n        }\n      }\n      return jsonOut({ ok: false });\n    }\n\n    // 11. SUPPORT TICKETS\n    if (action === \"create_ticket\") {\n      var shT = getOrInitSheet(\"Tickets\");\n      shT.appendRow([String(data.code || \"\"), String(data.name || \"\"), String(data.contact || \"\"), String(data.message || \"\"), \"\", \"در انتظار بررسی\", nowStr]);\n      return jsonOut({ ok: true });\n    }\n\n    if (action === \"reply_ticket\") {\n      var shTR = getOrInitSheet(\"Tickets\");\n      var tRows = sheetToObjects(\"Tickets\");\n      for (var ti = 0; ti < tRows.length; ti++) {\n        if (String(tRows[ti].code).toUpperCase() === String(data.code || \"\").toUpperCase()) {\n          shTR.getRange(tRows[ti]._row, 5).setValue(String(data.reply || \"\"));\n          shTR.getRange(tRows[ti]._row, 6).setValue(\"پاسخ داده شده ✔\");\n          return jsonOut({ ok: true });\n        }\n      }\n      return jsonOut({ ok: false });\n    }\n\n    // 12. ADMIN MODERATION ACTIONS\n    if (action === \"admin_user_status\") {\n      var shUA = getOrInitSheet(\"Users\");\n      var rowsUA = sheetToObjects(\"Users\");\n      for (var ua = 0; ua < rowsUA.length; ua++) {\n        if (String(rowsUA[ua].id) === String(data.id)) {\n          if (data.status === \"delete\") {\n            shUA.deleteRow(rowsUA[ua]._row);\n          } else {\n            shUA.getRange(rowsUA[ua]._row, 16).setValue(String(data.status));\n            if (data.isPro !== undefined) shUA.getRange(rowsUA[ua]._row, 17).setValue(data.isPro ? \"true\" : \"false\");\n          }\n          return jsonOut({ ok: true });\n        }\n      }\n      return jsonOut({ ok: false });\n    }\n\n    if (action === \"admin_call_status\") {\n      var shCA = getOrInitSheet(\"Calls\");\n      var rowsCA = sheetToObjects(\"Calls\");\n      for (var ca = 0; ca < rowsCA.length; ca++) {\n        if (String(rowsCA[ca].id) === String(data.id)) {\n          if (data.status === \"delete\") shCA.deleteRow(rowsCA[ca]._row);\n          else shCA.getRange(rowsCA[ca]._row, 9).setValue(String(data.status));\n          return jsonOut({ ok: true });\n        }\n      }\n      return jsonOut({ ok: false });\n    }\n\n    if (action === \"admin_delete_comment\") {\n      var shCmA = getOrInitSheet(\"Comments\");\n      var rowsCmA = sheetToObjects(\"Comments\");\n      for (var cm = 0; cm < rowsCmA.length; cm++) {\n        if (String(rowsCmA[cm].id) === String(data.id)) {\n          shCmA.deleteRow(rowsCmA[cm]._row);\n          return jsonOut({ ok: true });\n        }\n      }\n      return jsonOut({ ok: false });\n    }\n\n    return jsonOut({ ok: false, error: \"Unknown POST action\" });\n  } finally {\n    lock.releaseLock();\n  }\n}\n";
+    let CLOUD_ADMIN = { users: [], calls: [], comments: [], tickets: [] };
+
+    function getAdminCloudUrl() {
+      return ((CMS.brand && (CMS.brand.cloud_api_url || CMS.brand.support_webhook_url)) || "").trim();
+    }
+
+    function copyAppsScriptCode() {
+      navigator.clipboard.writeText(APPS_SCRIPT_SOURCE);
+      showToast("📋 کل کد Google Apps Script کپی شد! در Extensions -> Apps Script پیست و Deploy کنید.");
+    }
+
+    async function cloudAdminPost(payload) {
+      const base = getAdminCloudUrl();
+      if (!base) return null;
+      try {
+        const r = await fetch(base, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (r.ok) return await r.json();
+      } catch (_) {}
+      return null;
+    }
+
+    async function syncCloudAdmin(notify) {
+      const url = getAdminCloudUrl();
+      const badge = document.getElementById("cloudConnBadge");
+      if (!url) {
+        if (badge) badge.textContent = "حالت محلی (لینک ابری وارد نشده)";
+        renderCloudAdminPanels();
+        return;
+      }
+      if (notify) showToast("⏳ در حال دریافت آخرین ثبت‌نام‌ها و پیام‌ها از گوگل شیت...");
+      try {
+        const r = await fetch(url + (url.includes("?") ? "&" : "?") + "action=admin_sync");
+        if (r.ok) {
+          const data = await r.json();
+          if (data && data.ok) {
+            CLOUD_ADMIN = {
+              users: data.users || [],
+              calls: data.calls || [],
+              comments: data.comments || [],
+              tickets: data.tickets || []
+            };
+            if (badge) { badge.textContent = "متصل و زنده ✔"; badge.style.color = "#34D399"; }
+            renderCloudAdminPanels();
+            if (notify) showToast("✅ همگام‌سازی ابری با موفقیت انجام شد.");
+            return;
+          }
+        }
+      } catch (_) {}
+      if (badge) { badge.textContent = "خطا در اتصال (دسترسی Anyone چک شود)"; badge.style.color = "#FB923C"; }
+      if (notify) showToast("❌ خطا در اتصال به Google Apps Script؛ دسترسی Deploy را روی Anyone بگذارید.", true);
+    }
+
+    function renderCloudAdminPanels() {
+      const localUsers = JSON.parse(localStorage.getItem("hnv_local_users") || "[]");
+      const users = getAdminCloudUrl() ? CLOUD_ADMIN.users : localUsers;
+      const pendingUsers = users.filter(u => u.status === "pending").length;
+      const pendingCalls = (CLOUD_ADMIN.calls || []).filter(c => c.status === "pending").length;
+      const openTickets = (CLOUD_ADMIN.tickets || []).filter(t => !t.reply).length;
+      const totalAlerts = pendingUsers + pendingCalls + openTickets;
+
+      const pill = document.getElementById("cloudAlertPill");
+      if (pill) {
+        pill.style.display = totalAlerts > 0 ? "inline-block" : "none";
+        pill.textContent = totalAlerts;
+      }
+      const pb = document.getElementById("pendingUsersCountBadge");
+      if (pb) pb.textContent = `${pendingUsers} در انتظار تایید`;
+
+      // Update main dashboard stats too
+      const stM = document.getElementById("stMembers");
+      if (stM) stM.textContent = users.filter(u => u.status === "approved").length + (CMS.real_members || []).length;
+
+      // 1. Users list
+      const uWrap = document.getElementById("cloudUsersList");
+      if (!users.length) {
+        uWrap.innerHTML = `<p style="color:var(--muted);font-size:0.83rem;">هنوز کاربری ثبت‌نام نکرده است.</p>`;
+      } else {
+        uWrap.innerHTML = users.map(u => `
+          <div class="item-row" style="border-right:3px solid ${u.status === "pending" ? "#FACC15" : u.status === "approved" ? "#10B981" : "#F97316"};">
+            <div style="flex:1;min-width:240px;">
+              <strong style="color:var(--gold);">${esc(u.name)}</strong>
+              <code dir="ltr" style="font-size:0.78rem;color:#FACC15;margin:0 6px;">@${esc(u.username)}</code>
+              <span class="badge">${u.status === "approved" ? "فعال ✔" : u.status === "suspended" ? "معلق ⛔" : "در انتظار تایید ⏳"}</span>
+              <div style="font-size:0.78rem;color:var(--soft);margin-top:4px;">
+                ${esc(u.role)} • ${esc(u.city)} • موبایل: ${esc(u.mobile || "-")} • تاریخ: ${esc(u.createdAt || "")}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${u.status !== "approved" ? `<button class="btn btn-sm btn-emerald" onclick="setCloudUserStatus('${esc(u.id)}','approved')">✅ تایید و فعال‌سازی</button>` : ""}
+              ${u.status === "approved" ? `<button class="btn btn-sm btn-amber" onclick="setCloudUserStatus('${esc(u.id)}','suspended')">⛔ تعلیق</button>` : ""}
+              <button class="btn btn-sm btn-danger" onclick="setCloudUserStatus('${esc(u.id)}','delete')">🗑️ حذف</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // 2. Cloud Calls
+      const cWrap = document.getElementById("cloudCallsList");
+      const calls = CLOUD_ADMIN.calls || [];
+      cWrap.innerHTML = calls.length ? calls.map(c => `
+        <div class="item-row">
+          <div style="flex:1;min-width:220px;">
+            <strong style="color:var(--gold);">${esc(c.title)}</strong> <span class="badge">${esc(c.city)}</span>
+            <span class="badge">${c.status === "approved" ? "منتشر شده ✔" : "در انتظار تایید ⏳"}</span>
+            <div style="font-size:0.79rem;color:var(--soft);margin-top:4px;">توسط: ${esc(c.director)} (@${esc(c.authorUser)}) — ${esc(c.desc)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${c.status !== "approved" ? `<button class="btn btn-sm btn-emerald" onclick="setCloudCallStatus('${esc(c.id)}','approved')">✔ تایید انتشار</button>` : ""}
+            <button class="btn btn-sm btn-danger" onclick="setCloudCallStatus('${esc(c.id)}','delete')">حذف</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:0.83rem;">فراخوان ابری جدیدی وجود ندارد.</p>`;
+
+      // 3. Comments moderation
+      const cmWrap = document.getElementById("cloudCommentsList");
+      const cmts = CLOUD_ADMIN.comments || [];
+      cmWrap.innerHTML = cmts.length ? cmts.map(c => `
+        <div class="item-row" style="border-right:3px solid ${Number(c.reported) > 0 ? "#F97316" : "#06B6D4"};">
+          <div style="flex:1;">
+            <strong style="color:var(--gold);">${esc(c.authorName)} (@${esc(c.authorUser)})</strong> ← روی کارت <code>@${esc(c.targetId)}</code>
+            ${Number(c.reported) > 0 ? `<span class="pulse-pill">🚩 ${c.reported} گزارش</span>` : ""}
+            <div style="font-size:0.82rem;color:var(--soft);margin-top:4px;">${esc(c.text)}</div>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="deleteCloudComment('${esc(c.id)}')">حذف دیدگاه</button>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:0.83rem;">دیدگاه عمومی ثبت نشده است.</p>`;
+
+      // 4. Live Cloud Tickets
+      const tkWrap = document.getElementById("cloudTicketsList");
+      const tks = CLOUD_ADMIN.tickets || [];
+      tkWrap.innerHTML = tks.length ? tks.map((t, idx) => `
+        <div class="item-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;">
+            <strong style="color:var(--gold);">${esc(t.code)} — ${esc(t.name)} (${esc(t.contact)})</strong>
+            <span class="badge">${esc(t.status)}</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--soft);">${esc(t.message)}</p>
+          <textarea id="ctkRep_${idx}" rows="2" placeholder="پاسخ رسمی مدیریت...">${esc(t.reply || "")}</textarea>
+          <div><button class="btn btn-sm btn-emerald" onclick="replyCloudTicket('${esc(t.code)}', ${idx})">📨 ارسال پاسخ به گوگل شیت</button></div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:0.83rem;">تیکت ابری ثبت نشده است.</p>`;
+    }
+
+    async function setCloudUserStatus(id, status) {
+      if (getAdminCloudUrl()) {
+        const res = await cloudAdminPost({ action: "admin_user_status", id, status });
+        if (res && res.ok) {
+          showToast(status === "approved" ? "✅ اکانت هنرمند تایید و فعال شد!" : "وضعیت اکانت به‌روزرسانی شد.");
+          syncCloudAdmin(false);
+        } else showToast("❌ خطا در به‌روزرسانی وضعیت روی سرور ابری.", true);
+      } else {
+        let list = JSON.parse(localStorage.getItem("hnv_local_users") || "[]");
+        if (status === "delete") list = list.filter(u => u.id !== id);
+        else list.forEach(u => { if (u.id === id) u.status = status; });
+        localStorage.setItem("hnv_local_users", JSON.stringify(list));
+        renderCloudAdminPanels();
+        showToast("✅ وضعیت اکانت در حافظه محلی به‌روزرسانی شد.");
+      }
+    }
+
+    async function setCloudCallStatus(id, status) {
+      const res = await cloudAdminPost({ action: "admin_call_status", id, status });
+      if (res && res.ok) { showToast("✅ وضعیت فراخوان به‌روزرسانی شد."); syncCloudAdmin(false); }
+    }
+
+    async function deleteCloudComment(id) {
+      const res = await cloudAdminPost({ action: "admin_delete_comment", id });
+      if (res && res.ok) { showToast("🗑️ دیدگاه حذف شد."); syncCloudAdmin(false); }
+    }
+
+    async function replyCloudTicket(code, idx) {
+      const reply = document.getElementById("ctkRep_" + idx).value.trim();
+      if (!reply) return;
+      const res = await cloudAdminPost({ action: "reply_ticket", code, reply });
+      if (res && res.ok) { showToast("✅ پاسخ تیکت ثبت شد و برای کاربر قابل مشاهده است."); syncCloudAdmin(false); }
+    }
+
+    setInterval(() => {
+      if (sessionStorage.getItem("hnv_admin_auth") === "1" && getAdminCloudUrl()) syncCloudAdmin(false);
+    }, 15000);
 
     if (sessionStorage.getItem("hnv_admin_auth") === "1") unlockAdmin();
   </script>
