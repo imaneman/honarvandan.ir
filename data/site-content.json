@@ -6,11 +6,12 @@
     "tagline": "دیوار و تابلو اعلانات تخصصی هنرمندان تئاتر و هنرهای نمایشی",
     "hero_h1": "هنروندان؛ دیوار و تابلو اعلانات تخصصی هنرمندان تئاتر و هنرهای نمایشی",
     "hero_lead": "اینجا دیوار و تابلو اعلانات تخصصی هنرمندان است؛ از صحنه تا پشت‌صحنه! رزومه استاندارد هنری خود را رایگان بسازید، سوابق نمایشی خود را ثبت کنید و در سریع‌ترین زمان، بهترین بازیگران، کارگردانان و عوامل فنی (نور، صدا، صحنه و گریم) را برای پروژه بعدی خود پیدا کنید یا فراخوان جذب نیرو منتشر نمایید.",
-    "support_webhook_url": "",
+    "support_webhook_url": "https://script.google.com/macros/s/AKfycbx40UKlBIuqK-3l3lOVZiNZb4nJA0Hk4HXrbS1qQAjBoyRAWeXS7SQ3vtApauF4AtBW/exec",
     "enamad_html": "",
     "show_seed_profiles": true,
     "contact_phone": "۰۲۱-۰۰۰۰۰۰۰۰ (پشتیبانی آنلاین)",
-    "contact_address": "تهران — دفتر مرکزی پلتفرم تخصصی هنروندان"
+    "contact_address": "تهران — دفتر مرکزی پلتفرم تخصصی هنروندان",
+    "cloud_api_url": "https://script.google.com/macros/s/AKfycbx40UKlBIuqK-3l3lOVZiNZb4nJA0Hk4HXrbS1qQAjBoyRAWeXS7SQ3vtApauF4AtBW/exec"
   },
   "menus": [
     {
