@@ -1364,7 +1364,7 @@
         if (!seen.has(key)) { seen.add(key); merged.push({ ...u, isReal: true }); }
       });
       const showSeeds = !CMS.brand || CMS.brand.show_seed_profiles !== false;
-      const activeSeeds = Array.isArray(CMS.seed_profiles) ? CMS.seed_profiles : SEED_PROFILES;
+      const activeSeeds = (Array.isArray(CMS.seed_profiles) && CMS.seed_profiles.length > 0) ? CMS.seed_profiles : SEED_PROFILES;
       return showSeeds ? [...merged, ...activeSeeds] : merged;
     }
 
