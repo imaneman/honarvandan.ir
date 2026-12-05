@@ -1145,14 +1145,24 @@
 
     /* ==================== LOAD & SAVE CMS ==================== */
     async function initAdminData() {
+      let serverCms = null;
+      try {
+        const r = await fetch("../data/site-content.json?v=" + Date.now());
+        if (r.ok) serverCms = await r.json();
+      } catch (_) {}
+
       const draft = localStorage.getItem("hnv_cms_draft");
       if (draft) {
         try { CMS = JSON.parse(draft); } catch (_) {}
-      } else {
-        try {
-          const r = await fetch("../data/site-content.json?v=" + Date.now());
-          if (r.ok) CMS = await r.json();
-        } catch (_) {}
+        if (serverCms) {
+          if (!Array.isArray(CMS.seed_profiles) || (!CMS.seed_profiles.length && CMS.brand && CMS.brand.show_seed_profiles !== false && Array.isArray(serverCms.seed_profiles))) {
+            CMS.seed_profiles = serverCms.seed_profiles;
+          }
+          if ((!CMS.articles || !CMS.articles.length) && Array.isArray(serverCms.articles)) CMS.articles = serverCms.articles;
+          if ((!CMS.menus || !CMS.menus.length) && Array.isArray(serverCms.menus)) CMS.menus = serverCms.menus;
+        }
+      } else if (serverCms) {
+        CMS = serverCms;
       }
       if (!CMS.brand) CMS.brand = { show_seed_profiles: true };
       if (!Array.isArray(CMS.menus)) CMS.menus = [];
@@ -1645,6 +1655,15 @@
     }
 
     async function publishToGithub() {
+      if (CMS.brand && CMS.brand.show_seed_profiles !== false && (!Array.isArray(CMS.seed_profiles) || !CMS.seed_profiles.length)) {
+        try {
+          const sr = await fetch("../data/site-content.json?v=" + Date.now());
+          if (sr.ok) {
+            const sd = await sr.json();
+            if (Array.isArray(sd.seed_profiles) && sd.seed_profiles.length) CMS.seed_profiles = sd.seed_profiles;
+          }
+        } catch (_) {}
+      }
       saveDraft();
       const gh = getGhConfig();
       if (!gh || !gh.token) { openTab("github"); return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید (یا با «دانلود JSON دستی» فایل را آپلود کنید).", true); }
